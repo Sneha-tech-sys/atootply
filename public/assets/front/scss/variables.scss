@@ -1,0 +1,103 @@
+// Color Variables
+$y-primary: #fcaf17;
+$y-yellow-light: #FFF4DF;
+$little-yellow:rgba(252, 175, 23, 0.06);;
+$b-third: #2c1d00;
+$b-fourth: #553421;
+$b-five: #1a1a1a;
+$b-six: #e7daca;
+$b-dark1:#0C0C0C;
+$b-dark: #001641;
+$black: #000;
+$white: #fff;
+$blue-bg:#001641;
+$text-graylight:#8C8C8C;
+$text-light: #E7DACA;
+$text-primary: #606060;
+$text-secondary: #ffffffdb;
+$text-tertiary: #878787;
+$text-quaternary: #e5e5e5;
+$section-title-bg: #fbffd9;
+$gold-color: #fab40a;
+$beidge: #F7F7F7;
+$bg-color: #f5f1e8;
+$text-color: #1e2a44;
+$gap: 40px;
+$duration: 25s;
+
+// Typography
+$font-family-base: "Manrope", sans-serif;
+$font-family-main:"Althy";
+$font-size-base: 1rem;
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Font Sizes
+$fs-12: 12px;
+$fs-13: 13px;
+$fs-14: 14px;
+$fs-16: 16px;
+$fs-18: 18px;
+$fs-20: 20px;
+$fs-22: 22px;
+$fs-24: 24px;
+$fs-26: 26px;
+$fs-28: 28px;
+$fs-30: 30px;
+$fs-32: 32px;
+$fs-35: 35px;
+$fs-40: 40px;
+$fs-45: 45px;
+$fs-50: 50px;
+$fs-55: 55px;
+$fs-60: 60px;
+$fs-65: 65px;
+
+// Line Height
+$line-height-base: 1.5;
+$line-height-sm: 1.25;
+$line-height-lg: 1.75;
+
+// Spacing
+$spacer-xs: 0.25rem;
+$spacer-sm: 0.5rem;
+$spacer-md: 1rem;
+$spacer-lg: 1.5rem;
+$spacer-xl: 2rem;
+$spacer-xxl: 3rem;
+
+// Border Radius
+$border-radius-sm: 0.25rem;
+$border-radius-base: 0.375rem;
+$border-radius-lg: 0.5rem;
+$border-radius-xl: 1rem;
+$border-radius-2xl: 1.5rem;
+
+// Shadows
+$box-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+$box-shadow-base: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+$box-shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+$box-shadow-g: drop-shadow(0 4px 147.8px rgba(0, 0, 0, 0.07));
+$box-shadow-blog: 0 4px 84.3px 0 rgba(0, 0, 0, 0.06);
+
+// Transitions
+$transition-base: all 0.3s ease-in-out;
+$transition-fade: opacity 0.15s linear;
+$transition-collapse: height 0.35s ease;
+
+// Breakpoints
+$breakpoint-xs: 575px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+//opacity
+$opacity-100: 1;
+$opacity-80: 0.8;
+$opacity-60: 0.6;
+$opacity-40: 0.4;
+$opacity-20: 0.2;
