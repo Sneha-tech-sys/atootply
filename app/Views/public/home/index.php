@@ -166,8 +166,8 @@
                                 <div class="card-overlay"></div>
 
                                 <div class="card-content text-center text-white">
-                                    <h5><?= ($home['cards_title_3']) ?></h5>
-                                    <p class="px-5 text-white">
+                                    <h5 class="fs-3"><?= ($home['cards_title_3']) ?></h5>
+                                    <p class="w-75 text-white">
 
                                         <?= ($home['cards_brief_3']) ?>
                                     </p>
@@ -204,11 +204,11 @@
                     <h2 class="section-title fw-light text-white ">
                         <?= ($home['product_category_title']) ?>
                     </h2>
-                    <p class="small"><?= ($home['product_category_brief']) ?></p>
+                    <p class="small fw-light"><?= ($home['product_category_brief']) ?></p>
                 </div>
             </div>
 
-            <ul class="nav nav-tabs border-0 collections-tabs my-3 " id="collectionsTab" role="tablist">
+            <ul class="nav nav-tabs border-0 collections-tabs my-3 pb-md-4" id="collectionsTab" role="tablist">
                 <?php if (!empty($product_categories)): ?>
                     <?php foreach ($product_categories as $index => $category): ?>
                         <li class="nav-item" role="presentation">
@@ -277,7 +277,12 @@
                                                     <?php endif; ?>
 
                                                     <!-- Product Name -->
-                                                    <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
+                                                    <div class="p-4 position-absolute gradientblogbg rounded-4 w-100 bottom-0 start-0 d-flex align-items-end z-1 text-white">
+                                        <div class=" text-white fw-normal">
+                                            <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
+                                        </div>
+                                    </div>
+                                                   
 
                                                     <!-- Optional: Product Link -->
                                                     <a href="<?= base_url('product/' . $category['slug'] . '/' . $product['slug']) ?>"

@@ -142,7 +142,7 @@
                             </div>
                         </div>
 
-                        <button class="btn g-btn mt-3" data-bs-toggle="modal" data-bs-target="#productEnquiryModal">>
+                        <button class="btn g-btn mt-3" data-bs-toggle="modal" data-bs-target="#productEnquiryModal">
                             Get a Quote
                         </button>
                     </div>
