@@ -925,6 +925,12 @@ p {
   align-items: center;
   padding: 10% 0 60%;
 }
+.common-hero .hero-bg-slider,
+.common-hero .hero-bg-slider .swiper-wrapper,
+.common-hero .hero-bg-slider .swiper-slide {
+  position: relative;
+  z-index: 1 !important;
+}
 .common-hero .hero-img1 {
   display: block;
   width: 100%;
@@ -955,22 +961,22 @@ p {
   position: absolute;
   inset: 0;
   z-index: 2;
+  pointer-events: none;
 }
 .common-hero .container {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 10;
   height: 100%;
+  pointer-events: none;
 }
 .common-hero .hero-content {
-  position: relative;
-  z-index: 999;
+  position: relative !important;
+  z-index: 99999 !important;
   align-items: start;
+  isolation: isolate;
   transform: translateY(-27rem);
-}
-.common-hero .hero-content .g-btn {
-  position: relative;
-  z-index: 50;
+  pointer-events: auto;
 }
 .common-hero .hero-text {
   font-family: "Althy", sans-serif;
@@ -1936,9 +1942,9 @@ p {
     transform: translateY(-40%) rotate(180deg);
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .collections-section {
-    padding: 30px 0;
+    padding: 20px 0;
   }
   .collections-section .collections-tabs .nav-link {
     font-size: 14px !important;
@@ -1957,12 +1963,18 @@ p {
   .collections-section .collectSwiper .swiper-slide-active .card-text {
     font-size: 14px;
     bottom: 8px;
+    text-align: center;
+    z-index: 4;
+    font-size: 12px;
+    top: 50%;
+    left: 15%;
+    transform: translateY(-40%) rotate(0deg);
   }
   .collections-section .collectSwiper .swiper-slide:not(.swiper-slide-active) .cardbox {
     transform: scale(0.8);
   }
   .collections-section .collectSwiper .swiper-slide:not(.swiper-slide-active) .card-text {
-    /* transform: translateX(50%); */
+    transform: translateX(50%);
     text-align: center;
     z-index: 4;
     font-size: 12px;
