@@ -1,6 +1,6 @@
 <main>
 
-    <section class="common-hero overflow-hidden">
+    <section class="common-hero ">
 
         <div class="swiper heroSwiper hero-bg-slider ">
             <div class="swiper-wrapper">
@@ -21,7 +21,7 @@
                                     </span>
                                 </div>
                             <?php endif; ?>
-                            <div class="row align-items-center h-100 pt-lg-0 pt-0">
+                            <div class="row align-items-center h-100 pt-lg-0 pt-0 z-5">
                                 <div
                                     class="col-lg-7 col-xl-6 col-xxl-6 col-12 hero-content d-flex flex-column justify-content-center pb-lg-5">
                                     <h1 class="hero-text">

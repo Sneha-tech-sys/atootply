@@ -93,7 +93,7 @@
                             Cancel
                         </button>
                         <button type="submit" class="btn g-btn px-4 py-2 rounded-pill">
-                            <i class="bi bi-send me-2"></i> Send Enquiry
+                          Send Enquiry
                         </button>
                     </div>
                 </form>

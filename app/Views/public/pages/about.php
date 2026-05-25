@@ -65,7 +65,7 @@
 
                     </div>
 
-                    <div class="stats-section my-5 ">
+                    <div class="stats-section ">
                         <div class="stats-wrapper rounded-4">
 
                             <div class="stat-item">
@@ -116,7 +116,7 @@
                         <div class="d-flex gap-2 my-3">
                             <?php foreach ($founders as $founder): ?>
                                 <?php if (!empty($founder['name'])): ?>
-                                    <span class="rounded-5 p-2 px-3 ">
+                                    <span class="rounded-5 p-2 px-3 text-lg-end text-center">
                                         <?= htmlspecialchars($founder['name']) ?>
                                     </span>
                                 <?php endif; ?>

@@ -52,7 +52,7 @@
                                     class="p-4 position-absolute gradientbg rounded-4 w-100 h-75 bottom-0 start-0 d-flex align-items-end justify-content-between z-1 text-white">
                                     <div class="w-75 text-white text-start">
                                         <?php if (!empty($blog['category_name'])): ?>
-                                            <div class="badge bg-warning text-dark mb-2">
+                                            <div class="badge bg-warning text-dark mb-2 py-2">
                                                 <?= htmlspecialchars($blog['category_name']) ?>
                                             </div>
                                         <?php endif; ?>

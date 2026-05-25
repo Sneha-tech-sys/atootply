@@ -1,5 +1,7 @@
 <main>
     <section class="py-5 details-hero">
+
+    
         <div class="container">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb text-start">
@@ -16,8 +18,8 @@
             <div class="row py-3">
                 <!-- Product Images Slider -->
                 <div class="col-lg-7 col-md-12 mb-4">
-                    <div class="swiper myProjectSlider">
-                        <div class="swiper-wrapper">
+                    <div class="swiper myProjectSlider rouned-4">
+                        <div class="swiper-wrapper rounded-4">
                             <?php
                             $images = $product['images'] ?? [];
                             if (!empty($images)):
@@ -62,7 +64,7 @@
                             </div>
                         <?php endif; ?>
 
-                        <h2 class="section-title fw-light my-3 text-start">
+                        <h2 class="section-title fw-light my-2 text-start">
                             <?= htmlspecialchars($product['name']) ?>
                         </h2>
 
@@ -80,7 +82,7 @@
                         <?php endif; ?>
 
                         <!-- Icon Boxes (from USP or dynamic) -->
-                        <div class="icon-boxes d-flex gap-3">
+                        <div class="icon-boxes d-flex gap-3 mt-4">
                             <div class="icon-card w-100">
                                 <div class="my-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42"
@@ -151,7 +153,59 @@
         </div>
     </section>
 
-    <?php if (!empty($faqs)): ?>
+  
+
+    <!-- Description & Specifications Tabs -->
+    <section class=" productlist">
+        <div class="container productdetails">
+            <ul class="nav nav-tabs border-0 collections-tabs" id="collectionsTab" role="tablist">
+                <?php if (!empty($product['descriptions'])): ?>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-decoration-none active" data-bs-toggle="tab"
+                            data-bs-target="#collections1" type="button" aria-selected="true" role="tab">
+                            Description
+                        </button>
+                    </li>
+                <?php endif; ?>
+
+                <?php if (!empty($product['specifications'])): ?>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-decoration-none" data-bs-toggle="tab" data-bs-target="#collections2"
+                            type="button" aria-selected="false" role="tab" tabindex="-1">
+                            Specifications
+                        </button>
+                    </li>
+                <?php endif; ?>
+            </ul>
+
+            <div class="tab-content mt-md-5 mt-5">
+                <!-- Description Tab -->
+                <?php if (!empty($product['descriptions'])): ?>
+                    <div class="tab-pane fade <?= !empty($product['descriptions']) ? 'show active' : '' ?>"
+                        id="collections1" role="tabpanel">
+                        <div class="row justify-content-between">
+                            <div class="col-lg-12">
+                                <?= $product['descriptions'] ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
+                <!-- Specifications Tab -->
+                <?php if (!empty($product['specifications'])): ?>
+                    <div class="tab-pane fade <?= empty($product['descriptions']) ? 'show active' : '' ?>" id="collections2"
+                        role="tabpanel">
+                        <div class="container my-5">
+                            <?= $product['specifications'] ?>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+
+
+      <?php if (!empty($faqs)): ?>
         <!-- FAQ Section -->
         <section class="py-5 faq">
             <div class="container">
@@ -160,7 +214,7 @@
                         <h2 class="section-title fw-light my-2">
                             <?= !empty($product['faqs_title']) ? htmlspecialchars($product['faqs_title']) : 'Frequently Asked Questions' ?>
                         </h2>
-                        <p class="text-center">
+                        <p class="text-center mt-4">
                             <?= !empty($product['faqs_brief']) ? htmlspecialchars($product['faqs_brief']) : 'Find quick answers to commonly asked questions about our premium plywood products' ?>
                         </p>
                     </div>
@@ -223,54 +277,6 @@
         </section>
     <?php endif; ?>
 
-    <!-- Description & Specifications Tabs -->
-    <section class="py-3 productlist">
-        <div class="container productdetails">
-            <ul class="nav nav-tabs border-0 collections-tabs" id="collectionsTab" role="tablist">
-                <?php if (!empty($product['descriptions'])): ?>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-decoration-none active" data-bs-toggle="tab"
-                            data-bs-target="#collections1" type="button" aria-selected="true" role="tab">
-                            Description
-                        </button>
-                    </li>
-                <?php endif; ?>
-
-                <?php if (!empty($product['specifications'])): ?>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-decoration-none" data-bs-toggle="tab" data-bs-target="#collections2"
-                            type="button" aria-selected="false" role="tab" tabindex="-1">
-                            Specifications
-                        </button>
-                    </li>
-                <?php endif; ?>
-            </ul>
-
-            <div class="tab-content mt-md-5 mt-5">
-                <!-- Description Tab -->
-                <?php if (!empty($product['descriptions'])): ?>
-                    <div class="tab-pane fade <?= !empty($product['descriptions']) ? 'show active' : '' ?>"
-                        id="collections1" role="tabpanel">
-                        <div class="row justify-content-between">
-                            <div class="col-lg-12">
-                                <?= $product['descriptions'] ?>
-                            </div>
-                        </div>
-                    </div>
-                <?php endif; ?>
-
-                <!-- Specifications Tab -->
-                <?php if (!empty($product['specifications'])): ?>
-                    <div class="tab-pane fade <?= empty($product['descriptions']) ? 'show active' : '' ?>" id="collections2"
-                        role="tabpanel">
-                        <div class="container my-5">
-                            <?= $product['specifications'] ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-            </div>
-        </div>
-    </section>
 
     <!-- Related Products Section -->
     <?php if (!empty($relatedProducts)): ?>

@@ -78,7 +78,7 @@ $socialLinks = json_decode($settings['social_links'] ?? '{}', true);
                                 </p>
                                 <?php if (!empty($settings['loc_map_a'])): ?>
                                     <a href="<?= htmlspecialchars($settings['loc_map_a']) ?>"
-                                        class="address-btn rounded-4 align-items-center ps-3 my-2 gap-2 d-inline-flex"
+                                        class="address-btn rounded-4 align-items-center ps-3 mt-3 gap-2 d-inline-flex"
                                         target="_blank">
                                         Take Me There
                                         <i class="bi bi-arrow-up-right btn-icon border-0 fw-semibold"></i>
@@ -98,7 +98,7 @@ $socialLinks = json_decode($settings['social_links'] ?? '{}', true);
                                 </p>
                                 <?php if (!empty($settings['loc_map_b'])): ?>
                                     <a href="<?= htmlspecialchars($settings['loc_map_b']) ?>"
-                                        class="address-btn rounded-4 align-items-center ps-3 my-2 gap-2 d-inline-flex"
+                                        class="address-btn rounded-4 align-items-center ps-3 mt-3 gap-2 d-inline-flex"
                                         target="_blank">
                                         Take Me There
                                         <i class="bi bi-arrow-up-right btn-icon border-0 fw-semibold"></i>
@@ -270,7 +270,7 @@ $socialLinks = json_decode($settings['social_links'] ?? '{}', true);
                                         </div>
 
                                         <button type="submit" class="btn g-btn mt-3">
-                                            <i class="bi bi-send me-2"></i> Submit Enquiry
+                                             Submit Enquiry
                                         </button>
                                     </form>
                                 </div>

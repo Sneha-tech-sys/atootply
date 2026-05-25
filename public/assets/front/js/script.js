@@ -34,31 +34,44 @@ counters.forEach((counter) => {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  const featureSwiper = new Swiper('.featureSwiper', {
+
+  new Swiper(".featureSwiper", {
+
     loop: true,
-    speed: 2000,
-    slidesPerView: 4,
+    speed: 600,
+
+    slidesPerView: 3.2,
     spaceBetween: 20,
 
     navigation: {
-      nextEl: '.feature-next',
-      prevEl: '.feature-prev',
+      nextEl: ".feature-next",
+      prevEl: ".feature-prev",
     },
 
-    autoplay: false,
-
     breakpoints: {
+
       320: {
-        slidesPerView: 2
+        slidesPerView: 1.3,
+        spaceBetween: 10,
       },
+
+      576: {
+        slidesPerView: 2,
+        spaceBetween: 15,
+      },
+
       768: {
-        slidesPerView: 3
+        slidesPerView: 3,
+        spaceBetween: 20,
       },
-      992: {
-        slidesPerView: 4
+
+      1200: {
+        slidesPerView: 4,
+        spaceBetween: 20,
       }
     }
   });
+
 });
 const heroSwiper = new Swiper('.heroSwiper', {
   loop: true,

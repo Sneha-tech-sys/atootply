@@ -59,11 +59,11 @@
                         </div>
 
                         <!-- Blog Brief -->
-                        <p>
+                        <p class="m-0">
                             <?= htmlspecialchars($blog['brief']) ?>
                         </p>
 
-                        <p>
+                        <p class="m-0">
                             <?= $blog['descriptions'] ?>
                         </p>
 
@@ -75,7 +75,7 @@
                 <div class="col-lg-4 col-md-12">
                     <!-- Categories Widget -->
                     <div class="category-card card-bg rounded-4 p-4 mb-4">
-                        <h2 class="section-title mb-3 fs-3">Categories</h2>
+                        <h2 class="section-title mb-3 fs-4 fw-light">Categories</h2>
                         <ul class="category-list list-unstyled m-0">
                             <?php if (!empty($categories)): ?>
                                 <?php foreach ($categories as $cat): ?>
@@ -94,7 +94,7 @@
 
                     <!-- Recent Blogs Widget -->
                     <div class="recent-blogs card-bg rounded-4 p-4 mb-4">
-                        <h2 class="section-title mb-4 fs-3">Recent Blogs</h2>
+                        <h2 class="section-title mb-4 fs-4 fw-light">Recent Blogs</h2>
                         <?php if (!empty($recentBlogs)): ?>
                             <?php foreach ($recentBlogs as $recent):
                                 $recentImage = !empty($recent['image']) && file_exists('uploads/blogs/' . $recent['image'])
@@ -107,7 +107,7 @@
                                     </div>
                                     <div class="blog-content pt-0">
                                         <p class="blog-date mb-1 ">
-                                            • <?= date('M d, Y', strtotime($recent['date_added'])) ?>
+                                            <?= date('M d, Y', strtotime($recent['date_added'])) ?>
                                         </p>
                                         <h6 class="blog-title m-0">
                                             <a href="<?= base_url('blog/' . $recent['slug']) ?>"
