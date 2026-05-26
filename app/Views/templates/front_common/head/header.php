@@ -150,7 +150,7 @@
                                                 <div class="info-box">
                                                     <div class="icon"><i class="bi bi-headset"></i></div>
                                                     <div>
-                                                        <p>Calling:</p>
+                                                        <p>Call:</p>
                                                         <?php if (!empty($contactNumbers)): ?>
                                                             <?php foreach ($contactNumbers as $number): ?>
                                                                 <h6 class=""><?= htmlspecialchars($number) ?></h6>
