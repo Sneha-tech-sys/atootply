@@ -46,9 +46,7 @@
                         <label>Slug (URL)</label>
                         <div class="input-group">
                             <div class="input-group-prepend">
-                                <span class="input-group-text">
-                                    <?= base_url() ?>product/
-                                </span>
+                                <span class="input-group-text"><?= base_url() ?>product/</span>
                             </div>
                             <input type="text" class="form-control" name="slug" id="slug"
                                 value="<?= $row['slug'] ?? '' ?>" required>
@@ -111,25 +109,28 @@
         </div>
         <div class="card-body">
             <div class="mb-3">
-                <label>Upload Images</label>
+                <label>Upload New Images</label>
                 <input type="file" class="form-control" name="images[]" multiple accept="image/*">
                 <small class="text-muted">You can select multiple images at once</small>
             </div>
 
             <?php if (isset($row['images']) && is_array($row['images']) && !empty($row['images'])): ?>
                 <div class="mt-3">
-                    <label>Existing Images</label>
-                    <div class="row" id="existingImages">
+                    <label>Existing Images (Check to delete)</label>
+                    <div class="row">
                         <?php foreach ($row['images'] as $index => $img): ?>
-                            <div class="col-md-3 mb-2" data-image="<?= $img ?>">
+                            <div class="col-md-3 mb-2">
                                 <div class="card">
                                     <img src="<?= base_url('uploads/products/' . $img) ?>" class="card-img-top"
                                         style="height:150px;object-fit:cover;">
                                     <div class="card-body p-2 text-center">
-                                        <button type="button" class="btn btn-danger btn-sm remove-image"
-                                            data-image="<?= $img ?>">
-                                            <i class="fa fa-trash"></i> Remove
-                                        </button>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="delete_images[]"
+                                                value="<?= $img ?>" id="delete_<?= $index ?>">
+                                            <label class="form-check-label text-danger" for="delete_<?= $index ?>">
+                                                Delete this image
+                                            </label>
+                                        </div>
                                         <input type="hidden" name="existing_images[]" value="<?= $img ?>">
                                     </div>
                                 </div>
@@ -138,6 +139,43 @@
                     </div>
                 </div>
             <?php endif; ?>
+        </div>
+    </div>
+
+    <!-- Wood Image Section -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Wood Image (Feature Image)</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label>Upload Wood Image</label>
+                        <input type="file" class="form-control" name="wood_img" accept="image/*">
+                        <small class="text-muted">This image will be used as feature image for the product. Recommended
+                            size: 400x400px</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <?php if (!empty($row['wood_img']) && file_exists(FCPATH . 'uploads/products/' . $row['wood_img'])): ?>
+                        <div class="card">
+                            <img src="<?= base_url('uploads/products/' . $row['wood_img']) ?>" class="card-img-top"
+                                style="height:150px;object-fit:cover;">
+                            <div class="card-body p-2 text-center">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="delete_wood_img" value="1"
+                                        id="delete_wood_img">
+                                    <label class="form-check-label text-danger" for="delete_wood_img">
+                                        Delete this wood image
+                                    </label>
+                                </div>
+                                <input type="hidden" name="old_wood_img" value="<?= $row['wood_img'] ?>">
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -186,7 +224,7 @@
         </div>
     </div>
 
-    <!-- Product Specific FAQs (Choose from existing FAQs) -->
+    <!-- Product FAQs -->
     <div class="card mb-4">
         <div class="card-header bg-dark text-white">
             <h5 class="mb-0">Product FAQs</h5>
@@ -197,14 +235,11 @@
                 You can manage FAQs for this product from the
                 <a href="<?= base_url('admin/product-faqs') ?>" target="_blank">FAQs Manager</a>
             </div>
-
             <div id="productFaqsList">
-                <!-- Existing FAQs for this product will be loaded via AJAX -->
                 <div class="text-center text-muted" id="faqLoading">
                     <i class="fa fa-spinner fa-spin"></i> Loading FAQs...
                 </div>
             </div>
-
             <div class="mt-3">
                 <a href="<?= base_url('admin/product-faqs/form') ?>" class="btn btn-sm btn-primary" target="_blank">
                     <i class="fa fa-plus"></i> Add New FAQ for This Product
@@ -239,8 +274,7 @@
 
     <div class="text-center mb-4">
         <button type="submit" class="btn btn-success btn-lg">
-            <i class="fa fa-save"></i>
-            <?= isset($row['id']) ? 'Update Product' : 'Save Product' ?>
+            <i class="fa fa-save"></i> <?= isset($row['id']) ? 'Update Product' : 'Save Product' ?>
         </button>
         <a href="<?= base_url('admin/products') ?>" class="btn btn-secondary btn-lg">Cancel</a>
     </div>
@@ -277,25 +311,6 @@
         $('#slug').val(slug);
     });
 
-    // Remove existing image
-    $('.remove-image').on('click', function () {
-        let $div = $(this).closest('.col-md-3');
-        let image = $(this).data('image');
-
-        $.ajax({
-            url: '<?= base_url("admin/products/removeImage") ?>',
-            type: 'POST',
-            data: { image: image, product_id: <?= $row['id'] ?? 0 ?> },
-            dataType: 'json',
-            success: function (response) {
-                if (response.success) {
-                    $div.remove();
-                    toastr.success('Image removed');
-                }
-            }
-        });
-    });
-
     // Meta character count
     $('input[name="meta_title"]').on('keyup', function () {
         let count = $(this).val().length;
@@ -306,7 +321,6 @@
         let count = $(this).val().length;
         $('#metaDescCount').html(count + '/160 characters');
     });
-
 
     // Load FAQs for this product
     function loadProductFaqs() {
@@ -321,15 +335,10 @@
                     if (response.faqs && response.faqs.length > 0) {
                         let html = '<div class="list-group">';
                         $.each(response.faqs, function (i, faq) {
-                            html += `
-                            <div class="list-group-item">
-                                <div class="d-flex w-100 justify-content-between">
-                                    <h6 class="mb-1">${faq.questions}</h6>
-                                    <small class="text-muted">Order: ${faq.order}</small>
-                                </div>
-                                <p class="mb-1">${faq.answers}</p>
-                            </div>
-                        `;
+                            html += '<div class="list-group-item">' +
+                                '<h6 class="mb-1">' + (faq.questions || '') + '</h6>' +
+                                '<p class="mb-1">' + (faq.answers || '') + '</p>' +
+                                '</div>';
                         });
                         html += '</div>';
                         $('#productFaqsList').html(html);

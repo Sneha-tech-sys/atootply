@@ -13,6 +13,7 @@ class ProductModel extends Model
         'name',
         'brief',
         'points',
+        'wood_img',
         'images',
         'descriptions',
         'specifications',

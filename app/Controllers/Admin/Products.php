@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
@@ -8,7 +9,6 @@ use App\Models\ProductFaqModel;
 
 class Products extends BaseController
 {
-
     public function index()
     {
         $model = new ProductModel();
@@ -35,7 +35,6 @@ class Products extends BaseController
         $data['faqs'] = $faqModel->orderBy('order', 'ASC')->findAll();
         $data['title'] = $id ? 'Edit Product' : 'Add Product';
 
-        // Decode JSON fields
         if ($data['row']) {
             $data['row']['tags'] = json_decode($data['row']['tags'], true);
             $data['row']['images'] = json_decode($data['row']['images'], true);
@@ -50,17 +49,40 @@ class Products extends BaseController
         $model = new ProductModel();
         $id = $this->request->getPost('id');
 
-        // Handle Tags (JSON)
+        // ========== DELETE CHECKED IMAGES ==========
+        $deleteImages = $this->request->getPost('delete_images');
+        if (!empty($deleteImages) && is_array($deleteImages)) {
+            foreach ($deleteImages as $img) {
+                $imagePath = FCPATH . 'uploads/products/' . $img;
+                if (file_exists($imagePath)) {
+                    unlink($imagePath);
+                }
+            }
+        }
+
+        // ========== DELETE WOOD IMAGE ==========
+        $deleteWoodImg = $this->request->getPost('delete_wood_img');
+        $oldWoodImg = $this->request->getPost('old_wood_img');
+
+        // Handle Tags
         $tags = $this->request->getPost('tags');
-        $tagsArray = array_filter(array_map('trim', explode(',', $tags)));
+        $tagsArray = !empty($tags) ? array_filter(array_map('trim', explode(',', $tags))) : [];
 
-        // Handle Points (JSON)
+        // Handle Points
         $points = $this->request->getPost('points');
-        $pointsArray = array_filter(array_map('trim', explode("\n", $points)));
+        $pointsArray = !empty($points) ? array_filter(array_map('trim', explode("\n", $points))) : [];
 
-        // Handle Images (JSON)
+        // Handle Images
         $existingImages = $this->request->getPost('existing_images') ?: [];
-        $imagesArray = $existingImages;
+
+        // Remove deleted images from existing_images array
+        if (!empty($deleteImages) && is_array($deleteImages)) {
+            $existingImages = array_filter($existingImages, function ($img) use ($deleteImages) {
+                return !in_array($img, $deleteImages);
+            });
+        }
+
+        $imagesArray = array_values($existingImages);
 
         // Upload new images
         $uploadedImages = $this->request->getFileMultiple('images');
@@ -74,6 +96,30 @@ class Products extends BaseController
             }
         }
 
+        // ========== HANDLE WOOD IMAGE ==========
+        $woodImgName = $oldWoodImg;
+
+        // Delete wood image if checkbox is checked
+        if ($deleteWoodImg == '1') {
+            if ($oldWoodImg && file_exists(FCPATH . 'uploads/products/' . $oldWoodImg)) {
+                unlink(FCPATH . 'uploads/products/' . $oldWoodImg);
+            }
+            $woodImgName = null;
+        }
+
+        // Upload new wood image
+        $woodImg = $this->request->getFile('wood_img');
+        if ($woodImg && $woodImg->isValid() && !$woodImg->hasMoved()) {
+            // Delete old wood image if exists
+            if ($oldWoodImg && file_exists(FCPATH . 'uploads/products/' . $oldWoodImg)) {
+                unlink(FCPATH . 'uploads/products/' . $oldWoodImg);
+            }
+
+            $newName = 'wood_' . time() . '_' . $woodImg->getRandomName();
+            $woodImg->move('uploads/products/', $newName);
+            $woodImgName = $newName;
+        }
+
         $data = [
             'cat_id' => $this->request->getPost('cat_id'),
             'tags' => json_encode($tagsArray),
@@ -81,10 +127,12 @@ class Products extends BaseController
             'brief' => $this->request->getPost('brief'),
             'points' => json_encode($pointsArray),
             'images' => json_encode($imagesArray),
+            'wood_img' => $woodImgName,
             'descriptions' => $this->request->getPost('descriptions'),
             'specifications' => $this->request->getPost('specifications'),
             'faqs_title' => $this->request->getPost('faqs_title'),
             'faqs_brief' => $this->request->getPost('faqs_brief'),
+            'slug' => $this->request->getPost('slug'),
             'meta_title' => $this->request->getPost('meta_title'),
             'meta_desc' => $this->request->getPost('meta_desc'),
             'status' => $this->request->getPost('status'),
@@ -107,47 +155,26 @@ class Products extends BaseController
         $model = new ProductModel();
         $product = $model->find($id);
 
-        // Delete all product images
         if ($product && $product['images']) {
             $images = json_decode($product['images'], true);
             if (is_array($images)) {
                 foreach ($images as $image) {
-                    if ($image && file_exists('uploads/products/' . $image)) {
-                        unlink('uploads/products/' . $image);
+                    if ($image && file_exists(FCPATH . 'uploads/products/' . $image)) {
+                        unlink(FCPATH . 'uploads/products/' . $image);
                     }
                 }
             }
+        }
+
+        // Delete wood image
+        if ($product && $product['wood_img'] && file_exists(FCPATH . 'uploads/products/' . $product['wood_img'])) {
+            unlink(FCPATH . 'uploads/products/' . $product['wood_img']);
         }
 
         $model->delete($id);
         return redirect()->to('/admin/products')->with('message', 'Product deleted successfully');
     }
 
-    // Remove product image
-    public function removeImage()
-    {
-        $image = $this->request->getPost('image');
-        $productId = $this->request->getPost('product_id');
-
-        if ($image && file_exists('uploads/products/' . $image)) {
-            unlink('uploads/products/' . $image);
-        }
-
-        // Update product images array
-        $model = new ProductModel();
-        $product = $model->find($productId);
-        if ($product) {
-            $images = json_decode($product['images'], true);
-            $images = array_filter($images, function ($img) use ($image) {
-                return $img != $image;
-            });
-            $model->update($productId, ['images' => json_encode(array_values($images))]);
-        }
-
-        return $this->response->setJSON(['success' => true]);
-    }
-
-    // AJAX: Toggle Status
     public function toggleStatus()
     {
         $id = $this->request->getPost('id');
@@ -163,7 +190,6 @@ class Products extends BaseController
         return $this->response->setJSON(['success' => false]);
     }
 
-    // AJAX: Update Order
     public function updateOrder()
     {
         $orders = $this->request->getPost('orders');
@@ -179,7 +205,6 @@ class Products extends BaseController
         return $this->response->setJSON(['success' => false]);
     }
 
-    // AJAX: Generate slug
     public function generateSlug()
     {
         $name = $this->request->getPost('name');
