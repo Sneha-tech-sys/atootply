@@ -12,7 +12,7 @@
         <div
             class="position-relative z-1 d-flex align-items-center justify-content-center h-100 text-center text-white">
             <div class="container">
-                <h1 class="display-5 fw-medium">About Us</h1>
+                <h1 class="display-4 fw-medium">About Us</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb text-white text-center">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
@@ -26,12 +26,12 @@
 
     <section class="welcome-atut py-md-5 py-1">
         <div class="container">
-            <div class="row justify-content-between">
+            <div class="row justify-content-between py-md-3">
                 <div class="col-lg-5 col-xl-5 mt-4 mt-lg-0">
                     <h2 class="section-title fw-light ">
                         <?= ($about['title']) ?>
                     </h2>
-                    <p>
+                    <p class="my-4">
                         <?= ($about['description1']) ?>
                     </p>
                     <div class="shine-img rounded-4">
@@ -44,7 +44,7 @@
                     <p class="fw-light">
                         <?= ($about['description2']) ?>
                     </p>
-                    <div class="d-flex gap-3 align-items-stretch my-3">
+                    <div class="d-flex gap-3 align-items-stretch my-4">
                         <div
                             class="card-data d-flex justify-content-center align-items-center text-center position-relative">
 

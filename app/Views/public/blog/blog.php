@@ -7,7 +7,7 @@
         <div
             class="position-relative z-1 d-flex align-items-center justify-content-center h-100 text-center text-white">
             <div class="container">
-                <h1 class="display-5 fw-medium">
+                <h1 class="display-4 fw-medium">
                     <?= isset($currentCategory) ? htmlspecialchars($currentCategory['name']) : 'Our Blogs' ?>
                 </h1>
                 <nav aria-label="breadcrumb">
@@ -56,16 +56,16 @@
                                                 <?= htmlspecialchars($blog['category_name']) ?>
                                             </div>
                                         <?php endif; ?>
-                                        <h2 class="section-title fw-light fs-2 text-white m-0">
+                                        <h2 class="section-title  fs-2 text-white m-0">
                                             <?= htmlspecialchars($blog['name']) ?>
                                         </h2>
-                                        <p class="fw-light m-0 ">
+                                        <p class=" m-0">
                                             <?= htmlspecialchars(substr(strip_tags($blog['brief']), 0, 120)) ?>...
                                         </p>
                                     </div>
                                     <a href="<?= base_url('blog/' . $blog['slug']) ?>" class="arrow ms-3">
                                         <div class="rounded-circle d-flex align-items-center justify-content-center arrow-bg"
-                                            style="width: 50px; height: 50px;">
+                                           >
                                             <i class="bi bi-arrow-up-right fs-5"></i>
                                         </div>
                                     </a>

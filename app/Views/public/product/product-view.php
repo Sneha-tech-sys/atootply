@@ -280,7 +280,7 @@
             <div class="container">
                 <div
                     class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4">
-                    <h2 class="section-title fw-light mb-2 mb-sm-0 fs-6 fs-sm-4 fs-md-2">
+                    <h2 class="section-title fw-light mb-1 mb-md-2 fs-2 fs-sm-4 fs-md-2">
                         Related Products
                     </h2>
                     <!-- <a href="<?= base_url('category/' . $category['slug']) ?>" class="btn g-btn">
@@ -302,11 +302,11 @@
                                 <div
                                     class="p-4 position-absolute gradientbg rounded-4 w-100 h-50 bottom-0 start-0 d-flex align-items-end z-1 text-white">
                                     <div class="w-100 text-white">
-                                        <h3 class="section-title fw-light fs-6 text-white m-0">
+                                        <h3 class="section-title fs-4 text-white m-0">
                                             <?= htmlspecialchars($related['name']) ?>
                                         </h3>
                                         <?php if ($firstPoint): ?>
-                                            <p class="fw-light m-0 small"><?= htmlspecialchars(substr($firstPoint, 0, 40)) ?></p>
+                                            <p class="fw-light m-0 mt-1 small"><?= htmlspecialchars(substr($firstPoint, 0, 40)) ?></p>
                                         <?php endif; ?>
                                     </div>
                                 </div>

@@ -123,7 +123,7 @@
 
             <!-- Top Content -->
             <div class="row align-items-center mb-5">
-                <div class="col-lg-6">
+                <div class="col-lg-5">
                     <h2 class="section-title fw-light">
                         <?= ($home['quality_title']) ?>
                     </h2>
@@ -201,7 +201,7 @@
         <div class="container ">
             <div class="row align-items-center justify-content-center text-center">
                 <div class="col-md-10 text-white">
-                    <h2 class="section-title fw-light text-white ">
+                    <h2 class="section-title fw-light text-white mb-md-3">
                         <?= ($home['product_category_title']) ?>
                     </h2>
                     <p class="small fw-light"><?= ($home['product_category_brief']) ?></p>
@@ -434,7 +434,7 @@
                                     <?php if (!empty($tab['points'])): ?>
                                         <ul>
                                             <?php foreach ($tab['points'] as $point): ?>
-                                                <li class="d-flex gap-2 align-items-center mb-2">
+                                                <li class="d-flex gap-2 align-items-center mb-3">
                                                     <?php
                                                     $pointImage = '';
                                                     if (!empty($point['image']) && file_exists(FCPATH . 'uploads/precision/points/' . $point['image'])):
@@ -451,7 +451,7 @@
                                     <?php endif; ?>
 
                                     <?php if (!empty($tab['button_text'])): ?>
-                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>" class="btn g-btn">
+                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>" class="btn g-btn my-2">
                                             <?= htmlspecialchars($tab['button_text']) ?>
                                         </a>
                                     <?php endif; ?>
@@ -676,7 +676,7 @@
                                             <?= htmlspecialchars($blog['name']) ?>
                                         </a>
                                     </h5>
-                                    <p class="text-black-50 mb-0 small">
+                                    <p class=" mb-0 small">
                                         <?= htmlspecialchars(substr($blog['brief'], 0, 100)) ?>...
                                     </p>
                                     <a href="<?= base_url('blog/' . $blog['slug']) ?>" class="btn g-btn my-3">Explore More</a>
