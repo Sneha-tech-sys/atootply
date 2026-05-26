@@ -153,8 +153,6 @@
         </div>
     </section>
 
-  
-
     <!-- Description & Specifications Tabs -->
     <section class=" productlist">
         <div class="container productdetails">
@@ -203,7 +201,6 @@
             </div>
         </div>
     </section>
-
 
       <?php if (!empty($faqs)): ?>
         <!-- FAQ Section -->
@@ -276,7 +273,6 @@
             </div>
         </section>
     <?php endif; ?>
-
 
     <!-- Related Products Section -->
     <?php if (!empty($relatedProducts)): ?>

@@ -162,7 +162,6 @@ document.querySelectorAll(".collectSwiper .swiper-slide").forEach((slide, index)
     const slides = document.querySelectorAll(".collectSwiper .swiper-slide");
     const lastSlide = slides[slides.length - 1];
     
-    // If clicking the active (first) slide, do nothing
     if (this === firstSlide) return;
 
     // Store contents
@@ -170,7 +169,7 @@ document.querySelectorAll(".collectSwiper .swiper-slide").forEach((slide, index)
     const clickedContent = this.innerHTML;
     const lastContent = lastSlide.innerHTML;
 
-    // Fade out affected slides
+    
     firstSlide.style.transition = "opacity 0.3s ease";
     this.style.transition = "opacity 0.3s ease";
     lastSlide.style.transition = "opacity 0.3s ease";
@@ -180,29 +179,25 @@ document.querySelectorAll(".collectSwiper .swiper-slide").forEach((slide, index)
     lastSlide.style.opacity = "0";
 
     setTimeout(() => {
-      // If clicking the last slide
+      
       if (this === lastSlide) {
-        // Active content goes to last position, last content becomes active
         firstSlide.innerHTML = lastContent;
         lastSlide.innerHTML = activeContent;
       } 
-      // If clicking any other slide (not first, not last)
+ 
       else {
-        // Move last slide's content to clicked position
         this.innerHTML = lastContent;
-        // Move active content to last position
         lastSlide.innerHTML = activeContent;
-        // Move clicked content to active position
         firstSlide.innerHTML = clickedContent;
       }
 
-      // Update active class
+     
       document.querySelectorAll(".collectSwiper .swiper-slide").forEach(s => {
         s.classList.remove("active-slide");
       });
       firstSlide.classList.add("active-slide");
 
-      // Fade back in
+      
       firstSlide.style.opacity = "1";
       this.style.opacity = "1";
       lastSlide.style.opacity = "1";
