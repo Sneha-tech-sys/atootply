@@ -117,7 +117,7 @@ p {
 
 .main-header {
   .main-nav {
-    padding: 20px 0;
+    padding: 25px 0;
     background-color: #fdfdfd;
   }
   .navbar .container {
@@ -147,7 +147,7 @@ p {
     transform: translateX(-50%);
     margin: 0;
     z-index: 2;
-    margin-top: -12px;
+    margin-top: -20px;
   }
   @media (max-width: 578px) {
     .logo-img {
@@ -1032,7 +1032,7 @@ p {
     transform: translateY(-27rem);
     pointer-events: auto;     
   }
-  
+
   .hero-text {
     font-family: "Althy", sans-serif;
     font-size: 3.6rem;
@@ -1569,6 +1569,7 @@ p {
 //     background-size: 180px 32% !important;
 //   }
 // }
+
 .choice {
   position: relative;
   background: #fff;
@@ -1607,9 +1608,9 @@ p {
       linear-gradient(309deg, #fff7e9 22.99%, #fcaf17 125.21%);
 
     h5 {
-      font-family: "Althy", sans-serif;
+      font-family: $font-family-main;
       margin-bottom: 10px;
-      color: #1a1a1a;
+      color: $b-five;
     }
 
     p {
@@ -1826,6 +1827,7 @@ p {
     }
   }
 }
+
 @media (max-width: 768px) {
   .choice::after {
     display: none;
@@ -2017,7 +2019,7 @@ p {
   .cardbox {
     position: relative;
     width: 10rem;
-    height: 24rem;
+    height: 25rem;
     overflow: visible !important;
     border: 1.7px solid white;
     transition: all 0.4s ease;
@@ -2080,7 +2082,7 @@ p {
     .img-default {
       opacity: 1;
       z-index: 3;
-      width: 7rem;
+      width: 7.6rem;
       height: 25rem;
       top: -20px;
       left: 0px;
@@ -2316,7 +2318,7 @@ p {
       p {
         font-size: 15px;
         max-width: 80%;
-        font-weight: 300;
+        font-weight: 200;
         line-height: 1.6;
         margin-bottom: 0;
       }
@@ -2437,6 +2439,7 @@ p {
       p {
         font-size: 15px;
         margin: 0;
+        font-weight: 300;
         color: $text-light;
         font-family: $font-family-base;
       }
@@ -3078,13 +3081,13 @@ p {
       font-family: $font-family-main;
     }
   }
-  // @media(max-width:578px){
-  // .card-data {
-  //   height: 6rem;
-  // }
-  // }
+  @media(max-width:578px){
+  .card-data {
+    height: 6rem;
+  }
+  }
   .shine-img {
-    overflow: hidden; // important
+    overflow: hidden;
 
     img {
       width: 100%;
@@ -3095,7 +3098,7 @@ p {
 
     &:hover {
       img {
-        transform: scale(1.1); // zoom effect
+        transform: scale(1.1); 
       }
     }
   }
@@ -3228,6 +3231,7 @@ p {
   background-repeat: no-repeat;
   background-position: right top;
   background-size: 380px 100%;
+   
 
   span {
     background-color: #f9eace;
@@ -3515,7 +3519,13 @@ p {
     transition:
       transform 0.3s ease,
       box-shadow 0.3s ease;
-
+      .section-title {
+        font-weight: 500;
+      }
+   p{
+    font-size: 13px;
+    font-weight: 200;
+   }
     &::after {
       content: "";
       position: absolute;
@@ -3917,8 +3927,8 @@ table tbody tr:hover td {
   }
 
   /* Tablet */
-  @media (max-width: 768px) {
-    height: 300px;
+  @media (max-width: 991px) {
+    height: 400px;
 
     .swiper-wrapper,
     .swiper-slide {
@@ -3951,6 +3961,13 @@ table tbody tr:hover td {
   }
 }
 .related-products {
+  .productlist{
+    .productbox{
+      p{
+        font-weight: 200;
+      }
+    }
+  }
   @media (max-width: 998px) {
     .section-title {
       align-items: start !important;
@@ -3963,6 +3980,9 @@ table tbody tr:hover td {
     .productbox {
       height: 450px;
       position: relative;
+       p{
+        font-weight: 200;
+      }
       .arrow {
         opacity: 1 !important;
         transition: 0.3s ease;
@@ -3996,9 +4016,10 @@ table tbody tr:hover td {
           }
         }
       }
-
+     
       .section-title {
         text-align: start !important;
+        font-weight: 500;
       }
       @media (max-width: 998px) {
         height: 300px;
@@ -4118,7 +4139,7 @@ table tbody tr:hover td {
 }
 .blog-details {
   span {
-    font-size: 15px;
+    font-size: 14px;
   }
   .social-icon {
     a {
@@ -4133,7 +4154,7 @@ table tbody tr:hover td {
   }
   .content {
     .img-wrapper {
-      height: 50vh;
+      height: 65vh;
       overflow: hidden; // important
 
       img {
@@ -4147,6 +4168,11 @@ table tbody tr:hover td {
         img {
           transform: scale(1.1); // zoom effect
         }
+      }
+    }
+    @media(max-width:778px){
+      .img-wrapper {
+        height: 30vh !important;
       }
     }
 

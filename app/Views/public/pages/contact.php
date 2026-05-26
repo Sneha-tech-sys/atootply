@@ -17,7 +17,7 @@
 
                     <!-- Center Content -->
                     <div class="text-center">
-                        <h1 class="display-5 fw-medium mb-1">Contact Us</h1>
+                        <h1 class="display-4 fw-medium mb-1">Contact Us</h1>
                         <a class="mb-0">Home / Contact Us</a>
                     </div>
 

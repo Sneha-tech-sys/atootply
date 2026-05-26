@@ -61,7 +61,7 @@
                                             <div
                                                 class="p-4 position-absolute gradientbg rounded-4 w-100 h-50 bottom-0 start-0 d-flex align-items-end z-1 text-white">
                                                 <div class="w-100 text-white">
-                                                    <h3 class="section-title fw-light fs-5 text-white m-0">
+                                                    <h3 class="section-title  fs-4 text-white m-0">
                                                         <?= htmlspecialchars($product['name']) ?>
                                                     </h3>
                                                     <?php
@@ -69,7 +69,7 @@
                                                     $first_point = !empty($points) ? $points[0] : '';
                                                     ?>
                                                     <?php if ($first_point): ?>
-                                                        <p class="fw-light m-0 small">
+                                                        <p class=" m-0 small  mt-1">
                                                             <?= htmlspecialchars(substr($first_point, 0, 40)) ?>
                                                         </p>
                                                     <?php endif; ?>
