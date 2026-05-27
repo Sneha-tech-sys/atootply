@@ -8,9 +8,9 @@
                         <?= htmlspecialchars($blog['name']) ?>
                     </h2>
 
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 ">
                         <div class="d-flex align-items-center gap-3 flex-wrap">
-                            <span class="bg-bedge p-2 rounded-pill text-dark">
+                            <span class="bg-bedge p-2 px-3 rounded-pill text-dark">
                                 • <?= date('F d, Y', strtotime($blog['date_added'])) ?>
                             </span>
                             <?php if (!empty($blog['category_name'])): ?>

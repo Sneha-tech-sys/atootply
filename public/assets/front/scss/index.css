@@ -137,7 +137,7 @@ p {
   }
 }
 .main-header .main-nav {
-  padding: 20px 0;
+  padding: 25px 0;
   background-color: #fdfdfd;
 }
 .main-header .navbar .container {
@@ -162,7 +162,7 @@ p {
   transform: translateX(-50%);
   margin: 0;
   z-index: 2;
-  margin-top: -12px;
+  margin-top: -20px;
 }
 @media (max-width: 578px) {
   .main-header .logo-img {
@@ -970,6 +970,12 @@ p {
   height: 100%;
   pointer-events: none;
 }
+.common-hero .container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .common-hero .hero-content {
   position: relative !important;
   z-index: 99999 !important;
@@ -996,6 +1002,7 @@ p {
   border-radius: 50px;
   z-index: 3;
   width: 100%;
+  pointer-events: auto;
 }
 .common-hero .hero-features .featureSwiper {
   overflow: hidden;
@@ -1036,6 +1043,7 @@ p {
   justify-content: center;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   z-index: 5;
+  pointer-events: auto;
 }
 .common-hero .hero-features .feature-prev {
   left: 10px;
@@ -1458,7 +1466,7 @@ p {
   background: url("../img/pages/circle1.png") no-repeat bottom center/180px, linear-gradient(309deg, #fff7e9 22.99%, #fcaf17 125.21%);
 }
 .choice .card1 h5 {
-  font-family: "Althy", sans-serif;
+  font-family: "Althy";
   margin-bottom: 10px;
   color: #1a1a1a;
 }
@@ -1823,7 +1831,7 @@ p {
 .collections-section .cardbox {
   position: relative;
   width: 10rem;
-  height: 24rem;
+  height: 25rem;
   overflow: visible !important;
   border: 1.7px solid white;
   transition: all 0.4s ease;
@@ -1872,7 +1880,7 @@ p {
 .collections-section .swiper-slide-active .img-default {
   opacity: 1;
   z-index: 3;
-  width: 7rem;
+  width: 7.6rem;
   height: 25rem;
   top: -20px;
   left: 0px;
@@ -2055,7 +2063,7 @@ p {
 .blogs .card-left .impact-overlay p {
   font-size: 15px;
   max-width: 80%;
-  font-weight: 300;
+  font-weight: 200;
   line-height: 1.6;
   margin-bottom: 0;
 }
@@ -2153,6 +2161,7 @@ p {
 .icons .stats-wrapper .stat-item p {
   font-size: 15px;
   margin: 0;
+  font-weight: 300;
   color: #E7DACA;
   font-family: "Manrope", sans-serif;
 }
@@ -2702,6 +2711,11 @@ p {
 .welcome-atut .card-data h2 {
   font-family: "Althy";
 }
+@media (max-width: 578px) {
+  .welcome-atut .card-data {
+    height: 6rem;
+  }
+}
 .welcome-atut .shine-img {
   overflow: hidden;
 }
@@ -3081,6 +3095,13 @@ p {
   border-radius: 1rem;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+.productlist .productbox .section-title {
+  font-weight: 500;
+}
+.productlist .productbox p {
+  font-size: 13px;
+  font-weight: 200;
+}
 .productlist .productbox::after {
   content: "";
   position: absolute;
@@ -3425,9 +3446,9 @@ table tbody tr:hover td {
 .myProjectSlider {
   /* Tablet */
 }
-@media (max-width: 768px) {
+@media (max-width: 991px) {
   .myProjectSlider {
-    height: 300px;
+    height: 400px;
   }
   .myProjectSlider .swiper-wrapper,
   .myProjectSlider .swiper-slide {
@@ -3459,6 +3480,9 @@ table tbody tr:hover td {
   }
 }
 
+.related-products .productlist .productbox p {
+  font-weight: 200;
+}
 @media (max-width: 998px) {
   .related-products .section-title {
     align-items: start !important;
@@ -3469,6 +3493,9 @@ table tbody tr:hover td {
 .blog .productlist .productbox {
   height: 450px;
   position: relative;
+}
+.blog .productlist .productbox p {
+  font-weight: 200;
 }
 .blog .productlist .productbox .arrow {
   opacity: 1 !important;
@@ -3499,6 +3526,7 @@ table tbody tr:hover td {
 }
 .blog .productlist .productbox .section-title {
   text-align: start !important;
+  font-weight: 500;
 }
 @media (max-width: 998px) {
   .blog .productlist .productbox {
@@ -3594,7 +3622,7 @@ table tbody tr:hover td {
   }
 }
 .blog-details span {
-  font-size: 15px;
+  font-size: 14px;
 }
 .blog-details .social-icon a {
   width: 36px;
@@ -3606,7 +3634,7 @@ table tbody tr:hover td {
   transform: scale(1.1);
 }
 .blog-details .content .img-wrapper {
-  height: 50vh;
+  height: 65vh;
   overflow: hidden;
 }
 .blog-details .content .img-wrapper img {
@@ -3618,6 +3646,11 @@ table tbody tr:hover td {
 }
 .blog-details .content .img-wrapper:hover img {
   transform: scale(1.1);
+}
+@media (max-width: 778px) {
+  .blog-details .content .img-wrapper {
+    height: 30vh !important;
+  }
 }
 .blog-details .content p {
   color: #8C8C8C;
