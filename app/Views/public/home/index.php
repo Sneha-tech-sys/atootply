@@ -277,12 +277,13 @@
                                                     <?php endif; ?>
 
                                                     <!-- Product Name -->
-                                                    <div class="p-4 position-absolute gradientblogbg rounded-4 w-100 bottom-0 start-0 d-flex align-items-end z-1 text-white">
-                                        <div class=" text-white fw-normal">
-                                            <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
-                                        </div>
-                                    </div>
-                                                   
+                                                    <div
+                                                        class="p-4 position-absolute gradientblogbg rounded-4 w-100 bottom-0 start-0 d-flex align-items-end z-1 text-white">
+                                                        <div class=" text-white fw-normal">
+                                                            <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
+                                                        </div>
+                                                    </div>
+
 
                                                     <!-- Optional: Product Link -->
                                                     <a href="<?= base_url('product/' . $category['slug'] . '/' . $product['slug']) ?>"
