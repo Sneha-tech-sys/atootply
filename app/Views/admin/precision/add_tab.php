@@ -10,6 +10,12 @@
         </div>
         <div class="card-body">
             <div class="row">
+                <div class="col-md-12">
+                    <div class="mb-3">
+                        <label>Section Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" name="section_title" required>
+                    </div>
+                </div>
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label>Tab Name <span class="text-danger">*</span></label>
