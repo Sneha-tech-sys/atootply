@@ -148,7 +148,7 @@
                                             <div class="contact-info mb-md-2 mb-4">
                                                 <!-- Calling -->
                                                 <div class="info-box">
-                                                    <div class="icon"><i class="bi bi-headset"></i></div>
+                                                    <div class="icon"><i class="bi bi-headset fs-6"></i></div>
                                                     <div>
                                                         <p>Call:</p>
                                                         <?php if (!empty($contactNumbers)): ?>
@@ -163,7 +163,7 @@
 
                                                 <!-- Email -->
                                                 <div class="info-box">
-                                                    <div class="icon"><i class="bi bi-envelope"></i></div>
+                                                    <div class="icon"><i class="bi bi-envelope fs-6"></i></div>
                                                     <div>
                                                         <p>Email:</p>
                                                         <?php if (!empty($contactEmails)): ?>
@@ -182,7 +182,7 @@
 
                                                 <!-- Address -->
                                                 <div class="info-box">
-                                                    <div class="icon"><i class="bi bi-geo-alt"></i></div>
+                                                    <div class="icon"><i class="bi bi-geo-alt fs-6"></i></div>
                                                     <div>
                                                         <p>Address:</p>
                                                         <h6 class="">

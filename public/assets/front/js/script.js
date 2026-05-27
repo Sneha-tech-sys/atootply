@@ -38,6 +38,8 @@ document.addEventListener("DOMContentLoaded", function () {
   new Swiper(".featureSwiper", {
 
     loop: true,
+    loopFillGroupWithBlank: true,
+
     speed: 600,
 
     slidesPerView: 3.2,
@@ -61,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
       },
 
       768: {
-        slidesPerView: 3,
+        slidesPerView: 4,
         spaceBetween: 20,
       },
 
@@ -157,7 +159,9 @@ document.querySelectorAll(".collectSwiper .swiper-slide").forEach((slide, index)
       collectSwiper.slideTo(index, 500);
       return;
     }
-
+    
+ 
+    
     const firstSlide = document.querySelector(".collectSwiper .swiper-slide");
     const slides = document.querySelectorAll(".collectSwiper .swiper-slide");
     const lastSlide = slides[slides.length - 1];

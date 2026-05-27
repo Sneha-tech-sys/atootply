@@ -267,22 +267,30 @@
                                                     <?php endif; ?>
 
                                                     <!-- Default Image -->
-                                                    <?php if (!empty($defaultImage) && file_exists('uploads/products/' . $defaultImage)): ?>
-                                                        <img class="img-default" src="<?= base_url('uploads/products/' . $defaultImage) ?>"
+                                                    <?php
+                                                    $woodImage = $product['wood_img'] ?? '';
+
+                                                    if (!empty($woodImage) && file_exists('uploads/products/' . $woodImage)):
+                                                        ?>
+                                                        <img class="img-default" src="<?= base_url('uploads/products/' . $woodImage) ?>"
                                                             alt="<?= htmlspecialchars($product['name']) ?>">
+
                                                     <?php else: ?>
+
                                                         <img class="img-default"
                                                             src="<?= base_url('assets/front/img/pages/woodstart1.png') ?>"
                                                             alt="<?= htmlspecialchars($product['name']) ?>">
+
                                                     <?php endif; ?>
 
                                                     <!-- Product Name -->
-                                                    <div class="p-4 position-absolute gradientblogbg rounded-4 w-100 bottom-0 start-0 d-flex align-items-end z-1 text-white">
-                                        <div class=" text-white fw-normal">
-                                            <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
-                                        </div>
-                                    </div>
-                                                   
+                                                    <div
+                                                        class="p-4 position-absolute gradientblogbg rounded-4 w-100 bottom-0 start-0 d-flex align-items-end z-1 text-white">
+                                                        <div class=" text-white fw-normal">
+                                                            <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
+                                                        </div>
+                                                    </div>
+
 
                                                     <!-- Optional: Product Link -->
                                                     <a href="<?= base_url('product/' . $category['slug'] . '/' . $product['slug']) ?>"
@@ -451,7 +459,8 @@
                                     <?php endif; ?>
 
                                     <?php if (!empty($tab['button_text'])): ?>
-                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>" class="btn g-btn my-2">
+                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>"
+                                            class="btn g-btn my-2">
                                             <?= htmlspecialchars($tab['button_text']) ?>
                                         </a>
                                     <?php endif; ?>
@@ -493,7 +502,6 @@
             </div>
         </section>
     <?php endif; ?>
-
 
     <section class="testimonial-section">
         <div class="testimonial-decor"></div>
