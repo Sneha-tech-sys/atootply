@@ -74,6 +74,7 @@ class Precision extends BaseController
 
         $data = [
             'section_id' => $this->request->getPost('section_id'),
+            'section_title' => $this->request->getPost('section_title'),
             'tab_name' => $this->request->getPost('tab_name'),
             'tab_slug' => url_title($this->request->getPost('tab_name'), '-', true),
             'description' => $this->request->getPost('description'),
@@ -125,6 +126,7 @@ class Precision extends BaseController
         $tabModel = new PrecisionTabModel();
 
         $data = [
+            'section_title' => $this->request->getPost('section_title'),
             'tab_name' => $this->request->getPost('tab_name'),
             'tab_slug' => url_title($this->request->getPost('tab_name'), '-', true),
             'description' => $this->request->getPost('description'),

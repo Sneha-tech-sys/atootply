@@ -277,12 +277,13 @@
                                                     <?php endif; ?>
 
                                                     <!-- Product Name -->
-                                                    <div class="p-4 position-absolute gradientblogbg rounded-4 w-100 bottom-0 start-0 d-flex align-items-end z-1 text-white">
-                                        <div class=" text-white fw-normal">
-                                            <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
-                                        </div>
-                                    </div>
-                                                   
+                                                    <div
+                                                        class="p-4 position-absolute gradientblogbg rounded-4 w-100 bottom-0 start-0 d-flex align-items-end z-1 text-white">
+                                                        <div class=" text-white fw-normal">
+                                                            <div class="card-text"><?= htmlspecialchars($product['name']) ?></div>
+                                                        </div>
+                                                    </div>
+
 
                                                     <!-- Optional: Product Link -->
                                                     <a href="<?= base_url('product/' . $category['slug'] . '/' . $product['slug']) ?>"
@@ -404,8 +405,9 @@
 
                     <!-- LEFT CONTENT -->
                     <div class="col-lg-5 mb-5">
-                        <h2 class="section-title fw-light mb-4">
-                            <?= htmlspecialchars($precision_section['heading']) ?>
+
+                        <h2 class="section-title fw-light mb-4" id="precisionHeading">
+                            <?= htmlspecialchars($precision_tabs[0]['section_title'] ?? ''); ?>
                         </h2>
 
                         <!-- TAB BUTTONS -->
@@ -413,8 +415,9 @@
                             <?php foreach ($precision_tabs as $index => $tab): ?>
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link text-decoration-none <?= $index == 0 ? 'active' : '' ?>"
-                                        data-bs-toggle="tab" data-bs-target="#precisionTab_<?= $tab['id'] ?>" type="button"
-                                        role="tab">
+                                        data-bs-toggle="tab" data-bs-target="#precisionTab_<?= $tab['id'] ?>"
+                                        data-title="<?= htmlspecialchars($tab['section_title']) ?>" type="button" role="tab">
+
                                         <?= htmlspecialchars($tab['tab_name']) ?>
                                     </button>
                                 </li>

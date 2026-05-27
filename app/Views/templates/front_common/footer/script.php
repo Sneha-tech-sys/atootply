@@ -5,6 +5,27 @@
     crossorigin="anonymous"></script>
 
 <script src="<?php echo base_url(); ?>assets/front/js/script.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const heading = document.getElementById("precisionHeading");
+
+        document.querySelectorAll("#precisionTab button").forEach(button => {
+
+            button.addEventListener("shown.bs.tab", function () {
+
+                const newTitle = this.getAttribute("data-title");
+
+                if (newTitle) {
+                    heading.innerText = newTitle;
+                }
+
+            });
+
+        });
+
+    });
+</script>
 </body>
 
 </html>

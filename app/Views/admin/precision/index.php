@@ -1,7 +1,7 @@
 <?= view('admin/common/table-header', ['title' => $title]) ?>
 
 <!-- Section Heading Form -->
-<div class="card mb-4">
+<!-- <div class="card mb-4">
     <div class="card-header bg-primary text-white">
         <h5 class="mb-0">Section Heading</h5>
     </div>
@@ -20,7 +20,7 @@
             </div>
         </form>
     </div>
-</div>
+</div> -->
 
 <!-- Add New Tab Button -->
 <div class="mb-3">
@@ -87,7 +87,7 @@
                                 <a href="<?= base_url('admin/precision/delete-tab/' . $tab['id']) ?>"
                                     onclick="return confirm('Delete this tab? All points will be deleted!')"
                                     class="btn btn-sm btn-danger">
-                                    <i class="fa fa-trash"></i>
+                                    <i class="fa fa-trash"></i> Delete
                                 </a>
                             </td>
                         </tr>

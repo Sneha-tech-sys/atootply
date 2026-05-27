@@ -10,6 +10,7 @@ class PrecisionTabModel extends Model
     protected $primaryKey = 'id';
     protected $allowedFields = [
         'section_id',
+        'section_title',
         'tab_name',
         'tab_slug',
         'description',
