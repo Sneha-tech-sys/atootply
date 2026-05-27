@@ -459,8 +459,7 @@
                                     <?php endif; ?>
 
                                     <?php if (!empty($tab['button_text'])): ?>
-                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>"
-                                            class="btn g-btn my-2">
+                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>" class="btn g-btn my-2">
                                             <?= htmlspecialchars($tab['button_text']) ?>
                                         </a>
                                     <?php endif; ?>
