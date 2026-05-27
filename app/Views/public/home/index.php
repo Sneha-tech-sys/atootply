@@ -267,13 +267,20 @@
                                                     <?php endif; ?>
 
                                                     <!-- Default Image -->
-                                                    <?php if (!empty($defaultImage) && file_exists('uploads/products/' . $defaultImage)): ?>
-                                                        <img class="img-default" src="<?= base_url('uploads/products/' . $defaultImage) ?>"
+                                                    <?php
+                                                    $woodImage = $product['wood_img'] ?? '';
+
+                                                    if (!empty($woodImage) && file_exists('uploads/products/' . $woodImage)):
+                                                        ?>
+                                                        <img class="img-default" src="<?= base_url('uploads/products/' . $woodImage) ?>"
                                                             alt="<?= htmlspecialchars($product['name']) ?>">
+
                                                     <?php else: ?>
+
                                                         <img class="img-default"
                                                             src="<?= base_url('assets/front/img/pages/woodstart1.png') ?>"
                                                             alt="<?= htmlspecialchars($product['name']) ?>">
+
                                                     <?php endif; ?>
 
                                                     <!-- Product Name -->
@@ -496,7 +503,6 @@
             </div>
         </section>
     <?php endif; ?>
-
 
     <section class="testimonial-section">
         <div class="testimonial-decor"></div>
