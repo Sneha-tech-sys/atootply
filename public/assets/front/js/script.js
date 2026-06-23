@@ -386,35 +386,35 @@ gsap.registerPlugin(ScrollTrigger);
 const cards = gsap.utils.toArray(".solution-card");
 const numbers = gsap.utils.toArray(".timeline-item");
 
-// if (window.innerWidth <= 578) {
-
-//   ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-
-//   gsap.set(".solution-card", {
-//     clearProps: "all"
-//   });
-
-// }
+// initial state
 cards.forEach((card, i) => {
 
-    if (i !== 0) {
+    if (i === 0) {
         gsap.set(card, {
-            y: 120,
+            y: 0,
+            opacity: 1,
+            autoAlpha: 1,
+            zIndex: cards.length
+        });
+    } else {
+        gsap.set(card, {
+            y: 80,
             opacity: 0,
-            visibility: "hidden"
+            autoAlpha: 0,
+            zIndex: cards.length - i
         });
     }
-
 });
 
 const tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".choice-slider",
         start: "top top",
-        end: `+=${cards.length * 1000}`,
+        end: "+=2200", // faster scroll
         pin: true,
-        scrub: 1,
-        anticipatePin: 1
+        scrub: 0.2,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
     }
 });
 
@@ -423,17 +423,17 @@ cards.forEach((card, i) => {
     if (i === 0) return;
 
     tl.to(cards[i - 1], {
-        y: -120,
+        y: -80,
         opacity: 0,
-        visibility: "hidden",
-        duration: 1
+        autoAlpha: 0,
+        duration: 0.4
     });
 
     tl.to(card, {
         y: 0,
         opacity: 1,
-        visibility: "visible",
-        duration: 1
+        autoAlpha: 1,
+        duration: 0.4
     }, "<");
 
     tl.call(() => {
@@ -447,3 +447,10 @@ cards.forEach((card, i) => {
     });
 
 });
+
+// keep last card visible
+tl.to({}, {
+    duration: 1.5
+});
+
+ScrollTrigger.refresh();

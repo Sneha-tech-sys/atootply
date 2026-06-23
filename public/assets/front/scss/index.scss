@@ -5208,7 +5208,7 @@ table tbody tr:hover td {
 
   .spec-overlay {
     background: rgba(0, 0, 0, 0.062);
-    padding: 100px 0;
+    // padding: 100px 0;
   }
 
   .spec-title {
@@ -5257,44 +5257,52 @@ table tbody tr:hover td {
   }
 }
 
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
   .specifications {
-    .spec-overlay {
-      padding: 70px 0;
+    .spec-overlay,
+    .spec-overlay .container {
+      min-height: auto;
     }
 
-    .spec-title {
-      font-size: 2.3rem;
-    }
-
-    .plywood-stack {
-      text-align: center;
-      margin-bottom: 30px;
-
-      img {
-        max-width: 280px;
-      }
+    .spec-overlay .container {
+      padding: 80px 15px;
     }
 
     .spec-card {
-      padding: 30px;
+      padding: 35px;
     }
   }
 }
-
-@media (max-width: 576px) {
+@media (max-width: 767.98px) {
   .specifications {
-    .spec-title {
-      font-size: 1.8rem;
+
+    .contenet {
+      margin-bottom: 30px;
     }
 
     .spec-card {
-      padding: 20px;
-      border-radius: 12px;
+      padding: 25px 20px;
+    }
+
+    .section-title {
+      font-size: 36px !important;
+    }
+
+    .spec-subtitle {
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     .spec-item {
       margin-bottom: 20px;
+
+      h6 {
+        font-size: 14px;
+      }
+
+      p {
+        font-size: 13px;
+      }
     }
   }
 }
