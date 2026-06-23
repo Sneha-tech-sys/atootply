@@ -24,6 +24,106 @@
 
     </section>
 
+    <section class="crafts py-5">
+        <div class="container">
+            <div class="row align-items-stretch justify-content-center ">
+
+                <!-- Left Content -->
+                <div class="col-lg-6 d-flex mb-4">
+                    <div class="section-content w-100">
+                        <h2 class="section-title fs-1 mb-4">
+                            Where Superior Craftsmanship Meets Modern Living
+                        </h2>
+
+                        <p class="section-desc">
+                            Innovation is at the heart of everything Wigwam, as reflected in our seamless combination of
+                            contemporary style and sustainability. It is a cornerstone of our technology.
+                        </p>
+
+                        <div class="craft-image">
+                            <img src="assets/front/img/pages/about.jpg" alt="Plywood" class="img-fluid rounded-4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Features -->
+                <div class="col-lg-6">
+                    <div class="row g-1 h-100">
+
+                        <div class="col-md-6">
+                            <div class="feature-item w-100">
+                                <div class="icon-box">
+                                    <img src="assets/front/img/icons/about-cont1.svg" alt="">
+                                </div>
+
+                                <h4>Innovation</h4>
+                                <h5>Perfect Designs ke saath. Precision Finish ka waada</h5>
+
+                                <p>
+                                    Here at Wigwam, we are committed to safeguarding nature and diversity, with an
+                                    enduring promise of sustainability and eco-innovation. Our products are made
+                                    entirely from renewable wood resources.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="feature-item w-100">
+                                <div class="icon-box">
+                                    <img src="assets/front/img/icons/about-cont2.svg" alt="">
+                                </div>
+
+                                <h4>Sustainability</h4>
+                                <h5>Nature ki suraksha guaranteed</h5>
+
+                                <p>
+                                    Wigwam believes in collaboration and ensuring the growth of our community. We are
+                                    constantly striving to refine our operational processes and procedures.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="feature-item w-100">
+                                <div class="icon-box">
+                                    <img src="assets/front/img/icons/about-cont3.svg" alt="">
+                                </div>
+
+                                <h4>Community</h4>
+                                <h5>Pakka Ply Pakka Parivar</h5>
+
+                                <p>
+                                    In order to continue bringing elevation in the industry, we offer plywood that is
+                                    enabled with all the required, relevant, and latest certifications that support us
+                                    to evolve spaces.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="feature-item w-100">
+                                <div class="icon-box">
+                                    <img src="assets/front/img/icons/about-cont4.svg" alt="">
+                                </div>
+
+                                <h4>Certifications</h4>
+                                <h5>Jab Baat ho Plywood ki, tab no compromise</h5>
+
+                                <p>
+                                    In order to continue bringing elevation in the industry, we offer plywood that is
+                                    enabled with all the required, relevant, and latest certifications that support us
+                                    to evolve spaces.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <section class="welcome-atut py-md-5 py-1">
         <div class="container">
             <div class="row justify-content-between py-md-3">

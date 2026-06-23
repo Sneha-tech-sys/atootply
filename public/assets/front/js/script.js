@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
       },
 
       1200: {
-        slidesPerView: 4,
+        slidesPerView: 5,
         spaceBetween: 20,
       }
     }
@@ -97,6 +97,21 @@ const textSwiper = new Swiper('.textSwiper', {
 
   allowTouchMove: true,
 });
+
+const imglogoSwiper = new Swiper('.imglogoSwiper', {
+  loop: true,
+  speed: 8500, 
+  slidesPerView: 'auto',
+  spaceBetween: 30,
+
+  autoplay: {
+    delay: 1, 
+    disableOnInteraction: false,
+  },
+
+  allowTouchMove: true,
+});
+
 
 window.addEventListener("load", function () {
   new Swiper(".myProjectSlider", {
@@ -336,217 +351,99 @@ backBtn.addEventListener("click", () => {
     megaLeft.classList.remove("hide");
     megaRight.classList.remove("active");
 });
-// .main-header {
-//   position: absolute;
-//   top: 0;
-//   left: 0;
-//   width: 100%;
-//   z-index: 999;
 
-//   .main-nav {
-//     width: 100%;
-//     padding: 20px 0;
-//     background: transparent;
-//   }
 
-  // .navbar .container {
-  //   display: flex;
-  //   align-items: center;
-  //   justify-content: space-between;
-  // }
+window.addEventListener('load', function () {
 
-  // .nav-link {
-  //   color: $b-fourth !important;
-  //   font-weight: 500;
-  //   letter-spacing: 0.8px;
-  //   font-family: "Althy";
-  //   transition: $transition-base;
+    setTimeout(function () {
+        let popup = new bootstrap.Modal(
+            document.getElementById('welcomePopup')
+        );
+        popup.show();
+    }, 5000); // 5 seconds
 
-  //   &.active {
-  //     color: $y-primary !important;
-  //   }
-  // }
-// .mega-menu-wrapper {
-//   position: fixed;
-//   top: 0;
-//   left: -100%;
-//   width: 90%;
-//   background: #FFFDF9;
-//   z-index: 9999;
-//   transition: left 0.4s ease; 
-//   padding: 60px;
-//   overflow-y: auto;
+});
 
-//   &.active {
-//     left: 0; 
-//   }
+const partnerSwiper = new Swiper(".partnerSwiper", {
+    effect: "fade",
+
+    fadeEffect: {
+        crossFade: true,
+    },
+
+    loop: true,
+
+    speed: 1200,
+
+    autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+    },
+});
+
+gsap.registerPlugin(ScrollTrigger);
+
+const cards = gsap.utils.toArray(".solution-card");
+const numbers = gsap.utils.toArray(".timeline-item");
+
+// if (window.innerWidth <= 578) {
+
+//   ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+
+//   gsap.set(".solution-card", {
+//     clearProps: "all"
+//   });
+
 // }
-// .mega-close {
-//   position: absolute;
-//   top: 20px;
-//   right: 25px;
-//   font-size: 30px;
-//   background: none;
-//   border: none;
-//   cursor: pointer;
-//   background-color: #FFF7E6;
-//   border-radius: 50%;
-//   width: 50px;
-// }
+cards.forEach((card, i) => {
 
-// .mega-left {
-//   .nav-link {
-//     font-size: 30px;
-//     color: $b-dark !important;
-//     padding: 10px 0;
-//     font-size: $font-family-main;
-//     &.active {
-//       color: $y-primary !important;
-//       background: none;
-//     }
-//   }
-// }
-//  .contact-info {
-//     background: #FFFAEF;
-//     padding: 25px;
-//     border-radius: 12px;
-//     height: 100%;
+    if (i !== 0) {
+        gsap.set(card, {
+            y: 120,
+            opacity: 0,
+            visibility: "hidden"
+        });
+    }
 
-//     .info-box {
-//       display: flex;
-//       align-items: center; 
-//       gap: 15px;
-//       margin-bottom: 15px;
-//       padding: 5px;
-//        align-items: flex-start; 
+});
 
-//       .icon {
-//         font-size: 21px;
-//          color: $white;
-//         background-color: $y-primary;
-//         border-radius:50% ;
-//         width:30px;
-//         height: 30px;
-//         justify-content: center;
-//         display: flex;
-//       }
+const tl = gsap.timeline({
+    scrollTrigger: {
+        trigger: ".choice-slider",
+        start: "top top",
+        end: `+=${cards.length * 1000}`,
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1
+    }
+});
 
-//       p {
-//         margin-bottom: 5px;
-//         font-size: 18px;
-//         color: $y-primary;
-//         font-family: $font-family-main;
-//       }
+cards.forEach((card, i) => {
 
-//       h6 {
-//         margin: 2px 0 0;
-//         font-size: 14.6px;
-//       }
-//     }
-   
-//     .social {
-//       margin-top: 20px;
-//       .social-icon {
-//         color: $white;
-//         background-color: $y-primary;
-//         border-radius:50% ;
-//         font-size: 16px;
-//         width:30px;
-//         height: 30px;
-//         justify-content: center;
-//         display: flex;
-//       }
-//     }
-//     .address-btn {       
-//       background-color: $y-yellow-light;
-//       text-decoration: none;
-//       padding: 8px 8px;
-//       color: $b-fourth;
-//       gap:5px;
-//       display: inline-flex;
-//       font-size: 14px;
-//       margin-top: -30px;
+    if (i === 0) return;
 
-//       .btn-icon {
-//         height: auto;
-//         align-items: center;
-//         color: $y-primary !important;
-//         font-weight: 600;
-//         border: none !important;
-//         justify-content: center;
-//       }
-//       ul li a {
-//         color: $b-five;
-//       }
-//     }
-//   }
-// .mega-menu .dropdown-menu {
-//   left: auto;
-//   left: 0;
-//   width: 90%;
-// }
-// @media (max-width: 991px) {
-//   .mega-menu .dropdown-menu {
-//     position: static;
-//     width: 100%;
-//   }
+    tl.to(cards[i - 1], {
+        y: -120,
+        opacity: 0,
+        visibility: "hidden",
+        duration: 1
+    });
 
-//   .mega-left {
-//     border-right: none;
-//   }
-// }
-//   .nav-left {
-//     flex: 1;
-//   }
+    tl.to(card, {
+        y: 0,
+        opacity: 1,
+        visibility: "visible",
+        duration: 1
+    }, "<");
 
-//   .logo-center {
-//     flex: 0;
-//     text-align: center;
-//   }
+    tl.call(() => {
 
-//   .logo-img {
-//     width: 120px;
-//   }
+        numbers.forEach(item =>
+            item.classList.remove("active")
+        );
 
-//   .nav-right {
-//     flex: 1;
-//     display: flex;
-//     justify-content: flex-end;
-//   }
+        numbers[i].classList.add("active");
 
-//   .header-btn {
-//     position: relative;
-//     border: 1px solid $b-fourth;
-//     color: $b-fourth;
-//     font-family: "Althy";
-//     background: transparent;
-//     padding: 10px 26px;
-//     overflow: hidden;
-//     z-index: 1;
-//     transition: color 0.9s ease;
-//     border-radius: 1px;
+    });
 
-//     &::before {
-//       content: "";
-//       position: absolute;
-//       top: 50%;
-//       left: 50%;
-//       width: 0;
-//       height: 0;
-//       background: $y-primary;
-//       border-radius: 50%;
-//       transform: translate(-50%, -50%);
-//       transition: all 0.9s ease;
-//       z-index: -1;
-//     }
-
-//     &:hover {
-      
-//     }
-
-//     &:hover::before {
-//       width: 300%;
-//       height: 300%;
-//     }
-//   }
-// }
+});

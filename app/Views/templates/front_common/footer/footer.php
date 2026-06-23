@@ -270,7 +270,7 @@ $socialLinks = json_decode($settings['social_links'] ?? '{}', true);
                                         </div>
 
                                         <button type="submit" class="btn g-btn mt-3">
-                                             Submit Enquiry
+                                            Submit Enquiry
                                         </button>
                                     </form>
                                 </div>
@@ -281,6 +281,22 @@ $socialLinks = json_decode($settings['social_links'] ?? '{}', true);
                   
                  
                 </div> -->
+                        </div>
+                        <div class="social bottom justify-content-between mt-4">
+                           
+                            <ul class="gap-1 gap-lg-2 list-unstyled d-flex">
+                                <li class="social-icon">
+                                    <a href="https://www.facebook.com/people/Atoot-Ply/100090303472221/"
+                                        target="_blank">
+                                        <i class="bi bi-facebook"></i>
+                                    </a>
+                                </li>
+                                <li class="social-icon">
+                                    <a href="https://www.instagram.com/atootply/" target="_blank">
+                                        <i class="bi bi-instagram"></i>
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -297,7 +313,7 @@ $socialLinks = json_decode($settings['social_links'] ?? '{}', true);
     </div>
 </footer>
 <!-- Sticky Social Sidebar -->
-<div class="sticky-social">
+<!-- <div class="sticky-social">
     <ul class="list-unstyled mb-0">
         <?php
         $socialIcons = [
@@ -329,4 +345,8 @@ $socialLinks = json_decode($settings['social_links'] ?? '{}', true);
             <li class="social-icon"><a href="#"><i class="bi bi-twitter-x"></i></a></li>
         <?php endif; ?>
     </ul>
+</div> -->
+
+<div class="sticky-social whatshapp">
+<i class="bi bi-whatsapp"></i>
 </div>

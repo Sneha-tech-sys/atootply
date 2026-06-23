@@ -1,6 +1,53 @@
 <main>
+    <!-- <div class="modal fade pageloader" id="welcomePopup" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content contact-sec">
 
-    <section class="common-hero ">
+                <div class="modal-header border-0 p-2">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body text-center p-2 contact-section">
+                    <div class="contact-form p-3 bg-white shadow-none border-0">
+                        <h2 class="section-title fw-light fs-3 mb-md-3">
+                            Let’s Get In Touch
+                        </h2>
+
+                        <form class="text-start">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="mt-2">Full Name</label>
+                                    <input type="text" class="form-control" placeholder="eg: John">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="mt-2">Phone Number</label>
+                                    <input type="text" class="form-control" placeholder="+91 6543210987">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="mt-2">Email</label>
+                                    <input type="email" class="form-control" placeholder="eg: john@gmail.com">
+                                </div>
+                            </div>
+
+
+
+                            <div class="mt-md-3 mt-2">
+                                <label>Share Your Message</label>
+                                <textarea class="form-control" rows="4"
+                                    placeholder="Write your message here..."></textarea>
+                            </div>
+                            <button type="submit" class="btn g-btn mt-3">Submit</button>
+                        </form>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div> -->
+
+    <section class="common-hero">
 
         <div class="swiper heroSwiper hero-bg-slider ">
             <div class="swiper-wrapper">
@@ -16,9 +63,9 @@
                             <?php if (!empty($banner['tag_image'])): ?>
                                 <div class="hotspot hotspot--<?= ($key % 2 == 0) ? 'left' : 'right' ?>"
                                     style="--bg: url('<?= base_url('uploads/banners/tags/' . $banner['tag_image']) ?>');">
-                                    <span class="hotspot__circle">
+                                    <!-- <span class="hotspot__circle">
                                         <?= ($banner['tag'] ?? '') ?>
-                                    </span>
+                                    </span> -->
                                 </div>
                             <?php endif; ?>
                             <div class="row align-items-center h-100 pt-lg-0 pt-0 z-5">
@@ -117,8 +164,29 @@
             </div>
         </div>
     </section>
+    
 
-    <section class="choice py-md-3 py-3">
+    <section class="luxury-icon">
+        <div class="swiper imglogoSwiper  py-1">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
+                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
+                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
+                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
+
+                <!-- duplicate -->
+                <!-- <div class="swiper-slide"><span class="dot">•</span> PREMIUM PLYWOOD</div>
+          <div class="swiper-slide"><span class="dot">•</span> LUXURY INTERIORS</div>
+          <div class="swiper-slide"><span class="dot">•</span> MODULAR FURNITURE</div>
+          <div class="swiper-slide"><span class="dot">•</span> DESIGN EXCELLENCE</div> -->
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="choice-slider pt-md-5 py-3">
         <div class="container">
 
             <!-- Top Content -->
@@ -134,67 +202,150 @@
                 </div>
             </div>
 
+            <div class="row ">
 
-            <!-- Cards Section -->
-            <div class="row g-4">
-                <div class="col-md-8">
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div class="card1 text-center px-5">
-                                <h5><?= ($home['cards_title_1']) ?></h5>
-                                <p>
-                                    <?= ($home['cards_brief_1']) ?>
-                                </p>
-                            </div>
-                        </div>
+                <!-- Left Timeline -->
+                <div class="col-lg-2 ">
+                    <div class="timeline">
+                        <div class="timeline-item active">01</div>
+                        <div class="timeline-item">02</div>
+                        <div class="timeline-item">03</div>
+                        <div class="timeline-item">04</div>
+                        <div class="timeline-item">05</div>
+                    </div>
+                </div>
 
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div class="card1-new text-center px-5">
-                                <h5><?= ($home['cards_title_2']) ?></h5>
-                                <p>
-                                    <?= ($home['cards_brief_2']) ?>
-                                </p>
-                            </div>
-                        </div>
+                <!-- Right Cards -->
+                <div class="col-lg-10">
+                    <div class="cards-wrapper">
 
-                        <div class="col-md-12 col-lg-12">
-                            <div class="card2-new">
-
-                                <img src="<?php echo base_url(); ?>assets/front/img/pages/bgcard.jpg" alt=""
-                                    class="card-bg img-fluid">
-
-                                <div class="card-overlay"></div>
-
-                                <div class="card-content text-center text-white">
-                                    <h5 class="fs-3"><?= ($home['cards_title_3']) ?></h5>
-                                    <p class="w-75 text-white">
-
-                                        <?= ($home['cards_brief_3']) ?>
-                                    </p>
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
+                                    <ul>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                    </ul>
                                 </div>
-
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
                             </div>
+                        </div>
 
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
+                                    <ul>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
+                                    <ul>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
+                                    <ul>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
+                                    <ul>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                        <li>We manage every aspect of your furnituring projects saving your time and
+                                            resources.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card2 text-whsite">
-                        <div class="card2-content  mt-5">
-                            <h4><?= ($home['cards_title_4']) ?></h4>
-                            <p><?= ($home['cards_brief_4']) ?>
-                            </p>
-                        </div>
-                        <div class="card3-content ">
-                            <h4><?= ($home['cards_title_5']) ?></h4>
-                            <p>
-                                <?= ($home['cards_brief_5']) ?>
-                            </p>
 
-                        </div>
-                    </div>
-                </div>
+            </div>
+        </div>
+
+
     </section>
 
     <section class="collections-section">
@@ -326,77 +477,6 @@
         </div>
     </section>
 
-    <section class="quality">
-        <div class="quality-card">
-
-            <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg" alt="Quality Banner"
-                class="card-bg img-fluid">
-
-            <div class="card-overlay"></div>
-
-            <div class="content text-white">
-                <div class="container">
-                    <div class="row align-items-center h-100">
-
-                        <div class="col-md-12 col-lg-6 col-12 text-box">
-                            <h2><?= ($home['cta_title_1']) ?></h2>
-                            <p class="fw-light">
-                                <?= ($home['cta_brief_1']) ?>
-                            </p>
-                            <a href="<?= ($home['cta_link_1']) ?>" class="btn g-btn mt-3">
-                                Explore More
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="luxury">
-        <div class="swiper textSwiper marquee py-4">
-            <div class="swiper-wrapper">
-
-                <?php
-                $settings = getSettings();
-                if (!empty($settings['tikkers']) && is_array($settings['tikkers'])): ?>
-                    <?php foreach ($settings['tikkers'] as $ticker): ?>
-                        <?php if (!empty($ticker)): ?>
-                            <div class="swiper-slide">
-                                <span class="dot">•</span>
-                                <?= htmlspecialchars($ticker) ?>
-                            </div>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-
-                    <!-- Duplicate for seamless loop (optional) -->
-                    <?php foreach ($settings['tikkers'] as $ticker): ?>
-                        <?php if (!empty($ticker)): ?>
-                            <div class="swiper-slide">
-                                <span class="dot">•</span>
-                                <?= htmlspecialchars($ticker) ?>
-                            </div>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <!-- Fallback static tickers if no data -->
-                    <div class="swiper-slide"><span class="dot">•</span> PREMIUM PLYWOOD</div>
-                    <div class="swiper-slide"><span class="dot">•</span> LUXURY INTERIORS</div>
-                    <div class="swiper-slide"><span class="dot">•</span> MODULAR FURNITURE</div>
-                    <div class="swiper-slide"><span class="dot">•</span> DESIGN EXCELLENCE</div>
-                    <!-- Duplicate -->
-                    <div class="swiper-slide"><span class="dot">•</span> PREMIUM PLYWOOD</div>
-                    <div class="swiper-slide"><span class="dot">•</span> LUXURY INTERIORS</div>
-                    <div class="swiper-slide"><span class="dot">•</span> MODULAR FURNITURE</div>
-                    <div class="swiper-slide"><span class="dot">•</span> DESIGN EXCELLENCE</div>
-                <?php endif; ?>
-
-            </div>
-        </div>
-    </section>
-
     <div class="video">
         <video autoplay muted loop playsinline>
             <source src="<?php echo base_url(); ?>assets/front/img/pages/0_Manufacturing_Factory_1280x720.mp4"
@@ -461,7 +541,8 @@
                                     <?php endif; ?>
 
                                     <?php if (!empty($tab['button_text'])): ?>
-                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>" class="btn g-btn my-2">
+                                        <a href="<?= !empty($tab['button_link']) ? $tab['button_link'] : '#' ?>"
+                                            class="btn g-btn my-2">
                                             <?= htmlspecialchars($tab['button_text']) ?>
                                         </a>
                                     <?php endif; ?>
@@ -503,6 +584,82 @@
             </div>
         </section>
     <?php endif; ?>
+
+
+    <section class="quality">
+        <div class="quality-card">
+
+            <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg" alt="Quality Banner"
+                class="card-bg img-fluid">
+
+            <div class="card-overlay"></div>
+
+            <div class="content text-white">
+                <div class="container">
+                    <div class="row align-items-center h-100">
+
+                        <div class="col-md-12 col-lg-6 col-12 text-box">
+                            <h2><?= ($home['cta_title_1']) ?></h2>
+                            <p class="fw-light">
+                                <?= ($home['cta_brief_1']) ?>
+                            </p>
+                            <!-- <a href="<?= ($home['cta_link_1']) ?>" class="btn g-btn mt-3">
+                                Explore More
+                            </a> -->
+                            <button type="button" class="btn g-btn mt-3" data-bs-toggle="modal"
+                                data-bs-target="#ctaPopup">
+                                Explore More
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="luxury">
+        <div class="swiper textSwiper marquee py-4">
+            <div class="swiper-wrapper">
+
+                <?php
+                $settings = getSettings();
+                if (!empty($settings['tikkers']) && is_array($settings['tikkers'])): ?>
+                    <?php foreach ($settings['tikkers'] as $ticker): ?>
+                        <?php if (!empty($ticker)): ?>
+                            <div class="swiper-slide">
+                                <span class="dot">•</span>
+                                <?= htmlspecialchars($ticker) ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+
+                    <!-- Duplicate for seamless loop (optional) -->
+                    <?php foreach ($settings['tikkers'] as $ticker): ?>
+                        <?php if (!empty($ticker)): ?>
+                            <div class="swiper-slide">
+                                <span class="dot">•</span>
+                                <?= htmlspecialchars($ticker) ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <!-- Fallback static tickers if no data -->
+                    <div class="swiper-slide"><span class="dot">•</span> PREMIUM PLYWOOD</div>
+                    <div class="swiper-slide"><span class="dot">•</span> LUXURY INTERIORS</div>
+                    <div class="swiper-slide"><span class="dot">•</span> MODULAR FURNITURE</div>
+                    <div class="swiper-slide"><span class="dot">•</span> DESIGN EXCELLENCE</div>
+                    <!-- Duplicate -->
+                    <div class="swiper-slide"><span class="dot">•</span> PREMIUM PLYWOOD</div>
+                    <div class="swiper-slide"><span class="dot">•</span> LUXURY INTERIORS</div>
+                    <div class="swiper-slide"><span class="dot">•</span> MODULAR FURNITURE</div>
+                    <div class="swiper-slide"><span class="dot">•</span> DESIGN EXCELLENCE</div>
+                <?php endif; ?>
+
+            </div>
+        </div>
+    </section>
 
     <section class="testimonial-section">
         <div class="testimonial-decor"></div>
@@ -708,7 +865,7 @@
         </div>
     </section>
 
-    <section class="partner py-5 position-relative overflow-hidden">
+    <!-- <section class="partner py-5 position-relative overflow-hidden">
         <img src="<?php echo base_url(); ?>assets/front/img/pages/partner-bg.jpg" alt="Hero Image" class="hero-img" />
 
         <div class="container position-relative z-2">
@@ -733,4 +890,143 @@
 
 
         </div>
+    </section> -->
+    <section class="partner pt-5 position-relative overflow-hidden">
+        <div class="swiper partnerSwiper">
+
+            <div class="swiper-wrapper">
+
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg" class="hero-img">
+
+                    <div class="container position-relative z-2">
+                        <div class="row align-items-center justify-content-between partner-content">
+
+                            <div class="col-lg-5">
+                                <div class="partner-image-box">
+                                    <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="partner-text text-white">
+                                    <h2>Your Partner in Reliable Manufacturing</h2>
+                                    <p>
+                                        Supplying industry grade plywood solutions designed
+                                        to support large scale projects.
+                                    </p>
+                                    <a href="#" class="btn g-btn">Explore More</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <img src="<?php echo base_url(); ?>assets/front/img/pages/partner-bg.jpg" class="hero-img">
+
+                    <div class="container position-relative z-2">
+                        <div class="row align-items-center justify-content-between partner-content">
+
+                            <div class="col-lg-5">
+                                <div class="partner-image-box">
+                                    <img src="<?php echo base_url(); ?>assets/front/img/pages/partner-bg.jpg">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="partner-text text-white">
+                                    <h2>Premium Quality Plywood Solutions</h2>
+                                    <p>
+                                        Delivering superior strength and durability
+                                        for every project.
+                                    </p>
+                                    <a href="#" class="btn g-btn">Explore More</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg" class="hero-img">
+
+                    <div class="container position-relative z-2">
+                        <div class="row align-items-center justify-content-between partner-content">
+
+                            <div class="col-lg-5">
+                                <div class="partner-image-box">
+                                    <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="partner-text text-white">
+                                    <h2>Trusted by Industry Leaders</h2>
+                                    <p>
+                                        Engineered wood products for modern construction.
+                                    </p>
+                                    <a href="#" class="btn g-btn">Explore More</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+
     </section>
+
+    <!-- #cta popup -->
+    <div class="modal fade pageloader" id="ctaPopup" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content contact-sec">
+
+                <div class="modal-header border-0 p-2">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body text-center p-2 contact-section">
+                    <div class="contact-form p-3 bg-white shadow-none border-0">
+
+
+                        <form class="text-start">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="mt-2">Full Name</label>
+                                    <input type="text" class="form-control" placeholder="eg: John">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="mt-2">Phone Number</label>
+                                    <input type="text" class="form-control" placeholder="+91 6543210987">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="mt-2">Email</label>
+                                    <input type="email" class="form-control" placeholder="eg: john@gmail.com">
+                                </div>
+                            </div>
+
+                            <div class="mt-md-3 mt-2">
+                                <label>Share Your Message</label>
+                                <textarea class="form-control" rows="4"
+                                    placeholder="Write your message here..."></textarea>
+                            </div>
+                            <button type="submit" class="btn g-btn mt-3">Submit</button>
+                        </form>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>

@@ -1,7 +1,7 @@
 <main>
     <section class="py-5 details-hero">
 
-    
+
         <div class="container">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb text-start">
@@ -57,7 +57,7 @@
                     <div class="product-content">
                         <!-- Tags -->
                         <?php if (!empty($product['tags'])): ?>
-                            <div class="tags mb-3">
+                            <div class="tags mb-2">
                                 <?php foreach ($product['tags'] as $tag): ?>
                                     <span><?= htmlspecialchars($tag) ?></span>
                                 <?php endforeach; ?>
@@ -80,6 +80,8 @@
                                 <?php endforeach; ?>
                             </ul>
                         <?php endif; ?>
+
+
 
                         <!-- Icon Boxes (from USP or dynamic) -->
                         <div class="icon-boxes d-flex gap-3 mt-4">
@@ -144,65 +146,177 @@
                             </div>
                         </div>
 
-                        <button class="btn g-btn mt-3" data-bs-toggle="modal" data-bs-target="#productEnquiryModal">
-                            Get a Quote
-                        </button>
+                        <h3 class="section-title fw-light text-start fs-4 mt-md-4 mt-3">Available In</h3>
+
+                        <ul class="avil-product d-flex gap-3 list-unstyled ">
+                            <li class="d-flex align-items-center">
+                                <span class="bg-warning rounded-circle me-2"></span>
+                                4.6mm
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <span class="bg-warning rounded-circle me-2"></span>
+                                7mm
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <span class="bg-warning rounded-circle me-2"></span>
+                                9.6mm
+                            </li>
+                        </ul>
+
+
                     </div>
+                </div>
+
+                <div class="d-flex mx-auto text-center justify-content-center">
+                    <button class="btn g-btn mt-3" data-bs-toggle="modal" data-bs-target="#productEnquiryModal">
+                        Get a Quote
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Description & Specifications Tabs -->
-    <section class=" productlist">
-        <div class="container productdetails">
-            <ul class="nav nav-tabs border-0 collections-tabs" id="collectionsTab" role="tablist">
-                <?php if (!empty($product['descriptions'])): ?>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-decoration-none active" data-bs-toggle="tab"
-                            data-bs-target="#collections1" type="button" aria-selected="true" role="tab">
-                            Description
-                        </button>
-                    </li>
-                <?php endif; ?>
+    <section class="specifications position-relative">
+        <img src="<?php echo base_url(); ?>assets/front/img/pages/specifications.jpg" alt="" class="img-fluid w-100">
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex">
+            <div class="spec-overlay position-absolute top-0 start-0 w-100 h-100">
+                <div class="container ">
 
-                <?php if (!empty($product['specifications'])): ?>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link text-decoration-none" data-bs-toggle="tab" data-bs-target="#collections2"
-                            type="button" aria-selected="false" role="tab" tabindex="-1">
-                            Specifications
-                        </button>
-                    </li>
-                <?php endif; ?>
-            </ul>
+                    <div class="row justify-content-center text-center">
+                        <div class="col-lg-8">
+                            <h2 class="section-title fs-1 text-white">
+                                SPECIFICATIONS
+                            </h2>
 
-            <div class="tab-content mt-md-5 mt-5">
-                <!-- Description Tab -->
-                <?php if (!empty($product['descriptions'])): ?>
-                    <div class="tab-pane fade <?= !empty($product['descriptions']) ? 'show active' : '' ?>"
-                        id="collections1" role="tabpanel">
-                        <div class="row justify-content-between">
-                            <div class="col-lg-12">
-                                <?= $product['descriptions'] ?>
+                            <p class="spec-subtitle">
+                                Find quick answers to commonly asked questions about our premium plywood
+                                products, specifications, and bulk order support.
+                            </p>
+                        </div>
+                    </div>
+
+        
+                    <div class="row align-items-end justify-content-end mt-5">
+
+                        <div class="col-lg-9">
+                            <div class="spec-card">
+                                <div class="row g-4">
+
+                                    <div class="col-md-4">
+                                        <div class="spec-item">
+                                            <h6>GRADE:</h6>
+                                            <p>BWP Grade, Marine Grade (IS:710)</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>SPECIES USED:</h6>
+                                            <p>Dipto carpus spp. (Gurjan)</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>SIZE:</h6>
+                                            <p>2400 x 1220 mm</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="spec-item">
+                                            <h6>WIDTHS</h6>
+                                            <p>Up to +1 to 2 mm of specified width</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>THICKNESS TOLERANCE</h6>
+                                            <p>Exact thickness as specified</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>FACE VENEER THICKNESS</h6>
+                                            <p>0.30 MM</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="spec-item">
+                                            <h6>MYCOLOGICAL TESTS</h6>
+                                            <p>Glue Shear Strength &gt; 1170 N</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>TENSILE STRENGTH</h6>
+                                            <p>97 N/MM2</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>SQUARENESS</h6>
+                                            <p>0.20%</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="spec-item">
+                                            <h6>Both Side Gurjan<br /> (Diptocarpus spp.):</h6>
+                                            <p>Both Side Gurjan <br />(Diptocarpus spp.)</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>Both Side Gurjan<br /> (Diptocarpus spp.):</h6>
+                                            <p>2400 X 1220mm & 2140 X 1220mm</p>
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="spec-item">
+                                            <h6>CALIBRATIONS:</h6>
+                                            <p>Both Sides Calibrated</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>RESINS USED:</h6>
+                                            <p>High Solid BWP grade Phenolic Polymer</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>EMISSION LEVEL:</h6>
+                                            <p>E0-Level Compliant</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="spec-item">
+                                            <h6>STATIC BENDING STRENGTH</h6>
+                                            <p>Modulus Of Rupture (DRY STATE)<br/>
+                                                Along The Grain > 58 N/ MM2<br/>
+                                                Across The Grain > 49 N/MM2<br/>
+                                                Modulus Of Elasticity (DRY STATE)</p>
+                                        </div>
+
+                                        <div class="spec-item">
+                                            <h6>SQUARENESS:</h6>
+                                            <p>0.20%</p>
+                                        </div>
+
+                                       
+                                    </div>
+
+                                </div>
+
                             </div>
-                        </div>
-                    </div>
-                <?php endif; ?>
 
-                <!-- Specifications Tab -->
-                <?php if (!empty($product['specifications'])): ?>
-                    <div class="tab-pane fade <?= empty($product['descriptions']) ? 'show active' : '' ?>" id="collections2"
-                        role="tabpanel">
-                        <div class="container my-5">
-                            <?= $product['specifications'] ?>
                         </div>
+
                     </div>
-                <?php endif; ?>
+
+                </div>
             </div>
         </div>
     </section>
 
-      <?php if (!empty($faqs)): ?>
+  
+
+    <?php if (!empty($faqs)): ?>
         <!-- FAQ Section -->
         <section class="py-5 faq">
             <div class="container">
@@ -306,7 +420,8 @@
                                             <?= htmlspecialchars($related['name']) ?>
                                         </h3>
                                         <?php if ($firstPoint): ?>
-                                            <p class="fw-light m-0 mt-1 small"><?= htmlspecialchars(substr($firstPoint, 0, 40)) ?></p>
+                                            <p class="fw-light m-0 mt-1 small"><?= htmlspecialchars(substr($firstPoint, 0, 40)) ?>
+                                            </p>
                                         <?php endif; ?>
                                     </div>
                                 </div>
