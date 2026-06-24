@@ -177,12 +177,12 @@
     </section>
 
     <section class="specifications position-relative">
-        <img src="<?php echo base_url(); ?>assets/front/img/pages/specifications.jpg" alt="" class="img-fluid w-100">
+        <img src="<?php echo base_url(); ?>assets/front/img/pages/specifications.jpg" alt="" class="img-fluid w-100 specification-bg">
         <div class="position-absolute top-0 start-0 w-100 h-100 d-flex">
             <div class="spec-overlay position-absolute top-0 start-0 w-100 h-100">
                 <div class="container ">
 
-                    <div class="row justify-content-center text-center">
+                    <div class="row justify-content-center text-center card-contenet">
                         <div class="col-lg-8">
                             <h2 class="section-title fs-1 text-white">
                                 SPECIFICATIONS
@@ -195,14 +195,14 @@
                         </div>
                     </div>
 
-        
-                    <div class="row align-items-end justify-content-end mt-5">
+
+                    <div class="row align-items-end justify-content-end mt-5 mb-5">
 
                         <div class="col-lg-9">
                             <div class="spec-card">
                                 <div class="row g-4">
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-4 col-6">
                                         <div class="spec-item">
                                             <h6>GRADE:</h6>
                                             <p>BWP Grade, Marine Grade (IS:710)</p>
@@ -219,7 +219,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-4 col-6">
                                         <div class="spec-item">
                                             <h6>WIDTHS</h6>
                                             <p>Up to +1 to 2 mm of specified width</p>
@@ -236,7 +236,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-4 col-6">
                                         <div class="spec-item">
                                             <h6>MYCOLOGICAL TESTS</h6>
                                             <p>Glue Shear Strength &gt; 1170 N</p>
@@ -253,7 +253,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-4 col-6">
                                         <div class="spec-item">
                                             <h6>Both Side Gurjan<br /> (Diptocarpus spp.):</h6>
                                             <p>Both Side Gurjan <br />(Diptocarpus spp.)</p>
@@ -267,7 +267,7 @@
 
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-4 col-6">
                                         <div class="spec-item">
                                             <h6>CALIBRATIONS:</h6>
                                             <p>Both Sides Calibrated</p>
@@ -284,12 +284,12 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-4 col-6">
                                         <div class="spec-item">
                                             <h6>STATIC BENDING STRENGTH</h6>
-                                            <p>Modulus Of Rupture (DRY STATE)<br/>
-                                                Along The Grain > 58 N/ MM2<br/>
-                                                Across The Grain > 49 N/MM2<br/>
+                                            <p>Modulus Of Rupture (DRY STATE)<br />
+                                                Along The Grain > 58 N/ MM2<br />
+                                                Across The Grain > 49 N/MM2<br />
                                                 Modulus Of Elasticity (DRY STATE)</p>
                                         </div>
 
@@ -298,7 +298,7 @@
                                             <p>0.20%</p>
                                         </div>
 
-                                       
+
                                     </div>
 
                                 </div>
@@ -314,7 +314,7 @@
         </div>
     </section>
 
-        <section class="features py-5">
+    <section class="features py-5">
         <div class="container">
             <div class="row justify-content-center text-center mb-md-5 mb-2">
                 <div class="col-lg-8 col-md-10">

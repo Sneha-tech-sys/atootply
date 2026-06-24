@@ -140,7 +140,7 @@
                     </p>
                     <a href="<?= ($home['about_btn_link']) ?>"
                         class="btn g-btn mt-3"><?= ($home['about_btn_txt']) ?></a>
-                    <div class="stats-section my-5 ">
+                    <!-- <div class="stats-section my-5 ">
                         <div class="stats-wrapper rounded-4">
 
                             <div class="stat-item">
@@ -159,7 +159,7 @@
                             </div>
 
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>

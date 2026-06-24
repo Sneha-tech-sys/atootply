@@ -424,7 +424,7 @@ p {
 
         &:hover {
           transform: scale(1.1);
-          background-color: darken($y-primary, 10%);
+          background-color: $y-yellow-light;
         }
       }
     }
@@ -5202,13 +5202,16 @@ table tbody tr:hover td {
   overflow: hidden;
 
   .specification-bg {
-    min-height: 100vh;
+    width: 100%;
+    min-height: 100%;
     object-fit: cover;
   }
 
   .spec-overlay {
-    background: rgba(0, 0, 0, 0.062);
-    // padding: 100px 0;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
   }
 
   .spec-title {
@@ -5257,27 +5260,75 @@ table tbody tr:hover td {
   }
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1280px){
   .specifications {
-    .spec-overlay,
-    .spec-overlay .container {
-      min-height: auto;
+    .specification-bg {
+      min-height: 100vh; 
+      object-fit: cover;
+    }
+    .spec-card {
+      padding: 40px;
     }
 
-    .spec-overlay .container {
-      padding: 80px 15px;
+    .section-title {
+      font-size: 48px;
+    }
+  }
+}
+
+@media (max-width: 1024px){
+   .specifications {
+    .specification-bg {
+      min-height: 150vh; 
+      object-fit: cover;
+    }
+    .spec-card {
+      padding: 40px;
+    }
+
+    .section-title {
+      font-size: 48px;
+    }
+  } 
+}
+
+@media (max-width: 991.98px) {
+  .specifications {
+    .specification-bg {
+      min-height: 100vh; // adjust if needed
+      object-fit: cover;
+    }
+
+    .spec-overlay {
+      position: relative;
+      padding: 60px 0;
     }
 
     .spec-card {
       padding: 35px;
     }
+
+    .row.align-items-end {
+      justify-content: center !important;
+    }
+
+    .col-lg-9 {
+      width: 100%;
+    }
   }
 }
-@media (max-width: 767.98px) {
+
+@media (max-width: 567.98px) {
   .specifications {
 
-    .contenet {
-      margin-bottom: 30px;
+    .specification-bg {
+      height: 130vh;
+      min-height: unset;
+      object-fit: cover;
+    }
+
+    .spec-overlay {
+      padding: 40px 0;
     }
 
     .spec-card {
@@ -5285,28 +5336,10 @@ table tbody tr:hover td {
     }
 
     .section-title {
-      font-size: 36px !important;
-    }
-
-    .spec-subtitle {
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .spec-item {
-      margin-bottom: 20px;
-
-      h6 {
-        font-size: 14px;
-      }
-
-      p {
-        font-size: 13px;
-      }
+      font-size: 32px !important;
     }
   }
 }
-
 .crafts {
   padding: 100px 0;
   background: #fff;
