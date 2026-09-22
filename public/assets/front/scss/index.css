@@ -2797,9 +2797,18 @@ p {
 .contact-section .contact-info .social {
   margin-top: 20px;
 }
-.contact-section .contact-info .social .social-icon {
-  color: #fcaf17;
+.contact-section .contact-info .social .social-icon a {
+  background-color: #fcaf17;
+  color: #fff;
   font-size: 16px;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
 }
 
 .location-section {

@@ -151,15 +151,15 @@
                         <ul class="avil-product d-flex gap-3 list-unstyled ">
                             <li class="d-flex align-items-center">
                                 <span class="bg-warning rounded-circle me-2"></span>
-                                4.6mm
+                                6mm
                             </li>
                             <li class="d-flex align-items-center">
                                 <span class="bg-warning rounded-circle me-2"></span>
-                                7mm
+                                12mm
                             </li>
                             <li class="d-flex align-items-center">
                                 <span class="bg-warning rounded-circle me-2"></span>
-                                9.6mm
+                                18mm
                             </li>
                         </ul>
 

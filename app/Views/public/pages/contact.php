@@ -47,7 +47,7 @@
                             <h2 class="section-title fw-light fs-2">
                                 Let's Get In Touch
                             </h2>
-                            <p class="mb-4">Fill out the form and we'll get back to you within 24 hours.</p>
+                            <p class="mb-4 text-muted">Have a question about our products, pricing, or bulk orders? Fill in the form below and our team will get back to you.</p>
 
                             <?php if (session()->has('error')): ?>
                                 <div class="alert alert-danger alert-dismissible fade show" role="alert">

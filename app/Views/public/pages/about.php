@@ -36,8 +36,8 @@
                         </h2>
 
                         <p class="section-desc">
-                            Innovation is at the heart of everything Wigwam, as reflected in our seamless combination of
-                            contemporary style and sustainability. It is a cornerstone of our technology.
+                           At Atoot Ply, craftsmanship isn't just a process. It's a standard we've held since day one. Every Ply we make is the result of careful, quality sourcing, precise manufacturing, and a genuine commitment to delivering products that don't just look good, but actually perform, across every space, every application, and every project.
+
                         </p>
 
                         <div class="craft-image">
@@ -60,9 +60,7 @@
                                 <h5>Perfect Designs ke saath. Precision Finish ka waada</h5>
 
                                 <p>
-                                    Here at Wigwam, we are committed to safeguarding nature and diversity, with an
-                                    enduring promise of sustainability and eco-innovation. Our products are made
-                                    entirely from renewable wood resources.
+                                    At Atoot Ply, innovation means building Ply that adapts to modern design needs, calibrated, smooth, and ready for whatever the project demands. We don't just make plywood, we make plywood that fits the way design works today.
                                 </p>
                             </div>
                         </div>
@@ -77,8 +75,8 @@
                                 <h5>Nature ki suraksha guaranteed</h5>
 
                                 <p>
-                                    Wigwam believes in collaboration and ensuring the growth of our community. We are
-                                    constantly striving to refine our operational processes and procedures.
+                                    We source responsibly and run production processes that minimise environmental waste, because the forests that make our wood possible deserve to be protected. Our boards are sustainable by design, not just by claim.
+
                                 </p>
                             </div>
                         </div>
@@ -93,10 +91,7 @@
                                 <h5>Pakka Ply Pakka Parivar</h5>
 
                                 <p>
-                                    In order to continue bringing elevation in the industry, we offer plywood that is
-                                    enabled with all the required, relevant, and latest certifications that support us
-                                    to evolve spaces.
-                                </p>
+                                 From the skilled craftsmen on our production floor to the 100+ dealers who carry our name across India, Atoot Ply is built on real relationships. We grow when our community grows, and that's how we intend to keep it.                                </p>
                             </div>
                         </div>
 
@@ -110,9 +105,8 @@
                                 <h5>Jab Baat ho Plywood ki, tab no compromise</h5>
 
                                 <p>
-                                    In order to continue bringing elevation in the industry, we offer plywood that is
-                                    enabled with all the required, relevant, and latest certifications that support us
-                                    to evolve spaces.
+                                    ISI marked. E0 rated. Internationally compliant. Every Atoot Ply product is verified against national and international quality benchmarks before it leaves the facility. Certification isn't our marketing, it's our standard.
+
                                 </p>
                             </div>
                         </div>

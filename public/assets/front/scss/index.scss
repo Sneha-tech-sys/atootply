@@ -3509,8 +3509,19 @@ p {
     .social {
       margin-top: 20px;
       .social-icon {
-        color: $y-primary;
-        font-size: 16px;
+        a {
+          background-color: $y-primary;
+          color: $white;
+          font-size: 16px;
+          border-radius: 50%;
+          width: 35px;
+          height: 35px;
+          font-size: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: 0.3s;
+        }
       }
     }
   }
@@ -5260,10 +5271,10 @@ table tbody tr:hover td {
   }
 }
 
-@media (max-width: 1280px){
+@media (max-width: 1280px) {
   .specifications {
     .specification-bg {
-      min-height: 100vh; 
+      min-height: 100vh;
       object-fit: cover;
     }
     .spec-card {
@@ -5276,10 +5287,10 @@ table tbody tr:hover td {
   }
 }
 
-@media (max-width: 1024px){
-   .specifications {
+@media (max-width: 1024px) {
+  .specifications {
     .specification-bg {
-      min-height: 150vh; 
+      min-height: 150vh;
       object-fit: cover;
     }
     .spec-card {
@@ -5289,7 +5300,7 @@ table tbody tr:hover td {
     .section-title {
       font-size: 48px;
     }
-  } 
+  }
 }
 
 @media (max-width: 991.98px) {
@@ -5320,7 +5331,6 @@ table tbody tr:hover td {
 
 @media (max-width: 567.98px) {
   .specifications {
-
     .specification-bg {
       height: 130vh;
       min-height: unset;
