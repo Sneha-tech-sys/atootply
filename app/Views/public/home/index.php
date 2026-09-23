@@ -94,7 +94,7 @@
             <div class="hero-features shadow-sm">
 
                 <div class="swiper featureSwiper">
-                    <div class="swiper-wrapper">
+                    <div class="swiper-wrapper justify-content-center text-center">
 
                         <?php foreach ($certificates as $certificate): ?>
                             <div class="swiper-slide">
@@ -164,7 +164,7 @@
             </div>
         </div>
     </section>
-    
+
 
     <section class="luxury-icon">
         <div class="swiper imglogoSwiper  py-1">
@@ -223,15 +223,96 @@
                             <div class="row justify-content-between card-content">
                                 <div class="col-lg-6 mb-4">
                                     <h2 class="section-title fw-light ">End-to-End Solutions</h2>
+                                    <h6 class="mb-3"> One brand, full range, from panels to doors, all under the same
+                                        quality standard</h6>
+                                    <p> We cover everything your interior project needs from a wood product standpoint.
+                                        Plywood, block boards, flush doors, shuttering Ply all from one source, all
+                                        manufactured to the same standard, every time.
+                                    </p>
                                     <ul>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
+                                        <li>Single source for all structural wood products in your project</li>
+                                        <li>Consistent quality across every panel, board, and door</li>
+                                        <li>Covers residential, commercial, and industrial applications</li>
+                                        <li>Reduces vendor coordination and mid project friction</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">Certified on Every Front</h2>
+                                    <h6 class="mb-3"> ISI marked. Internationally compliant. What you install is
+                                        verified, not just claimed.</h6>
+                                    <p> Our products don't need you to take our word for it. Every product carries
+                                        independent certification from India's BIS standards and international bodies,
+                                        giving contractors, designers, and homeowners real confidence before
+                                        installation.
+                                    </p>
+                                    <ul>
+                                        <li>ISI certified across multiple product categories (IS 303, 710, 1328, 1659,
+                                            2202)</li>
+                                        <li>E0 emission grade for cleaner, healthier indoor air quality</li>
+                                        <li>OHSAS 18001 compliant manufacturing facility</li>
+                                        <li>California Air Resources Board compliant, internationally verified</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">Built for Real Conditions</h2>
+                                    <h6 class="mb-3">Kitchens, Bathrooms, Outdoors, and High traffic rooms. Our Plywood
+                                        handles the places where interiors actually get tested.</h6>
+                                    <p>Good looking interiors need to survive real life, humidity, pests, heat, fire,
+                                        termites, and daily load. Atoot Ply is treated and tested to hold up in the
+                                        conditions that matter most, long after installation.
+                                    </p>
+                                    <ul>
+                                        <li>Termite and borer resistant, chemically treated across every sheet.</li>
+                                        <li>Waterproof grades available for moist areas/humid environments.</li>
+                                        <li>144 hours boiling water proof</li>
+                                        <li>Fire retardant grades available for inflammable areas.</li>
+                                        <li>High load bearing capacity and optimal nail/screw holding strength.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">Reliable Supply, Every Time</h2>
+                                    <h6 class="mb-3">100+ dealers across India. Honest stock. Real delivery timelines. Because the best Plywood fails a project if it doesn't arrive when it should.</h6>
+                                    <p>Material supply isn't a footnote, it's a project dependency. With a pan India dealer network, consistent availability, and delivery timelines that actually hold, we make sure that's one less thing to worry about.
+                                    </p>
+                                    <ul>
+                                        <li>100+ dealer partners covering states across India</li>
+                                        <li>Reliable stock availability, no false promises
+                                        </li>
+                                        <li>Delivery timelines that match your project schedule</li>
+                                        <li>Dedicated support for dealers and contractors, with direct contact whenever you need it</li>
                                     </ul>
                                 </div>
                                 <div class="col-lg-5">
@@ -247,78 +328,13 @@
                             <div class="row justify-content-between card-content">
                                 <div class="col-lg-6 mb-4">
                                     <h2 class="section-title fw-light ">End-to-End Solutions</h2>
-                                    <ul>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
-                                    <ul>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
-                                    <ul>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
+                                    <h6 class="mb-3"> ISI marked. Internationally compliant. What you install is
+                                        verified, not just claimed.</h6>
+                                    <p> Our products don't need you to take our word for it. Every product carries
+                                        independent certification from India's BIS standards and international bodies,
+                                        giving contractors, designers, and homeowners real confidence before
+                                        installation.
+                                    </p>
                                     <ul>
                                         <li>We manage every aspect of your furnituring projects saving your time and
                                             resources.</li>

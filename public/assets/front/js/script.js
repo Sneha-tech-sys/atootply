@@ -362,27 +362,27 @@ const partnerSwiper = new Swiper(".partnerSwiper", {
 gsap.registerPlugin(ScrollTrigger);
 
 
-
 const cards = gsap.utils.toArray(".solution-card");
 const numbers = gsap.utils.toArray(".timeline-item");
 
-// Initial State
+// 1. Initial State Setup
 cards.forEach((card, i) => {
   gsap.set(card, {
     y: i === 0 ? 0 : 80,
     opacity: i === 0 ? 1 : 0,
     autoAlpha: i === 0 ? 1 : 0,
-    zIndex: cards.length - i
+    zIndex: cards.length - i // Keeps the current card on top
   });
 });
 
-// Set first timeline item active
+// Set first timeline item active initially
 numbers.forEach(item => item.classList.remove("active"));
-numbers[0]?.classList.add("active");
+if (numbers[0]) numbers[0].classList.add("active");
 
-// Dynamic scroll distance
+// 2. Dynamic scroll distance
 const scrollDistance = (cards.length - 1) * 600;
 
+// 3. Main Card Animation Timeline
 const tl = gsap.timeline({
   scrollTrigger: {
     trigger: ".choice-slider",
@@ -395,33 +395,59 @@ const tl = gsap.timeline({
   }
 });
 
-// Hold first card longer
+// Hold first card longer at the start
 tl.to({}, { duration: 1 });
 
 cards.forEach((card, i) => {
-  if (i === 0) return;
+  if (i === 0) return; // Skip the first card
 
+  // Animate previous card OUT
   tl.to(cards[i - 1], {
     y: -80,
     opacity: 0,
-    autoAlpha: 0,
+    autoAlpha: 1,
     duration: 1
   });
 
+  // Animate current card IN (at the same time as previous goes out)
   tl.to(card, {
     y: 0,
     opacity: 1,
     autoAlpha: 1,
     duration: 1
   }, "<");
-
-  tl.call(() => {
-    numbers.forEach(item => item.classList.remove("active"));
-    numbers[i]?.classList.add("active");
-  });
 });
 
-// Hold last card longer
+// Hold last card longer at the end
 tl.to({}, { duration: 1.5 });
 
+
+// 4. SEPARATE ScrollTrigger for the Timeline Numbers (Fixes reverse scrolling bug)
+// This maps the scroll progress to the numbers independently of the card animations.
+ScrollTrigger.create({
+  trigger: ".choice-slider",
+  start: "top top",
+  end: `+=${scrollDistance}`,
+  scrub: true, // Syncs perfectly with scroll
+  onUpdate: (self) => {
+    // self.progress goes from 0 to 1 based on scroll position
+    const progress = self.progress;
+    
+    // Calculate which index should be active. 
+    // Adjust the math slightly so the numbers change exactly when the cards swap.
+    let activeIndex = Math.floor(progress * cards.length);
+    
+    // Clamp the index so it doesn't go out of bounds
+    if (activeIndex >= cards.length) activeIndex = cards.length - 1;
+    if (activeIndex < 0) activeIndex = 0;
+
+    // Update classes only if the index has changed (prevents unnecessary DOM updates)
+    if (!numbers[activeIndex].classList.contains("active")) {
+      numbers.forEach(item => item.classList.remove("active"));
+      numbers[activeIndex].classList.add("active");
+    }
+  }
+});
+
+// Refresh ScrollTrigger to calculate the new pin distances
 ScrollTrigger.refresh();

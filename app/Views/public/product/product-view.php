@@ -210,12 +210,12 @@
 
                                         <div class="spec-item">
                                             <h6>SPECIES USED:</h6>
-                                            <p>Dipto carpus spp. (Gurjan)</p>
+                                            <p>Hardwood</p>
                                         </div>
 
                                         <div class="spec-item">
                                             <h6>SIZE:</h6>
-                                            <p>2400 x 1220 mm</p>
+                                            <p>8 feet by 4 feet (standard sheet)</p>
                                         </div>
                                     </div>
 
@@ -333,15 +333,15 @@
                 <div class="col-lg-10">
                     <div class="bg-white-transparent rounded-4 p-xl-5 p-lg-5 p-md-4 p-4 feature-arround">
                         <ul class="featureslist">
-                            <li>Extremely Flexible</li>
-                            <li>360° Bendable</li>
-                            <li>Created with Highly Durable Tropical Hardwood</li>
-                            <li>IT Security Policies</li>
-                            <li>High Density</li>
-                            <li>All Layers are Pre-Composed and Tenderized</li>
-                            <li>Waterproof Grade</li>
-                            <li>Both Side Calibrated</li>
-                            <li>E1 Certified</li>
+                            <li>EBWP grade for reliable moisture resistance</li>
+                            <li>100% hardwood core for consistent strength</li>
+                            <li>Termite and borer resistant treatment</li>
+                            <li>Available in 6mm, 12mm, and 18mm thickness</li>
+                            <li>Standard 8 by 4 foot sheet size for easy planning</li>
+                            <li>Suitable for both residential and commercial interiors</li>
+                            <li>Backed by a warranty against manufacturing defects</li>
+                            <li>ISI certified under IS 303</li>
+                            <li>E0 emission grade for healthier indoor air</li>
                         </ul>
                     </div>
                 </div>
@@ -363,28 +363,28 @@
                 <div class="col-lg-3 col-md-6">
                     <div class="application-card">
                         <i class="bi bi-house-door"></i>
-                        <h6>Interior Decoration</h6>
+                        <h6>IFurniture Manufacturing</h6>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
                     <div class="application-card">
                         <i class="bi bi-layers"></i>
-                        <h6>Curved Structures</h6>
+                        <h6>Residential Interiors</h6>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
                     <div class="application-card">
                         <i class="bi bi-grid-3x3-gap"></i>
-                        <h6>Designer Furniture</h6>
+                        <h6>Commercial Spaces</h6>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
                     <div class="application-card">
                         <i class="bi bi-building"></i>
-                        <h6>Commercial Spaces</h6>
+                        <h6>Construction Projects</h6>
                     </div>
                 </div>
 
@@ -456,9 +456,9 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>Strength</td>
-                                                            <td><span class="best">★★★★★</span></td>
-                                                            <td>★★☆☆☆</td>
-                                                            <td>★★★★☆</td>
+                                                            <td><span class="badge-best">High load bearing capacity, above 275 kg</span></td>
+                                                            <td>Moderate</td>
+                                                            <td>Above 150 kg</td>
                                                         </tr>
 
                                                         <tr>
@@ -470,16 +470,16 @@
 
                                                         <tr>
                                                             <td>Moisture Resistance</td>
-                                                            <td><span class="badge-best">Excellent</span></td>
-                                                            <td>Low</td>
-                                                            <td>Good</td>
+                                                            <td><span class="badge-best">Boiling water proof</span></td>
+                                                            <td>Not water proof</td>
+                                                            <td>Not water proof</td>
                                                         </tr>
 
                                                         <tr>
                                                             <td>Screw Holding Strength</td>
-                                                            <td><span class="badge-best">Excellent</span></td>
+                                                            <td><span class="badge-best">Face screw withdrawal above 800 kg, edge screw withdrawal above 550 kg</span></td>
                                                             <td>Moderate</td>
-                                                            <td>Good</td>
+                                                            <td>Face screw withdrawal above 450 kg, edge screw withdrawal above 350 kg</td>
                                                         </tr>
 
                                                         <tr>
@@ -498,9 +498,9 @@
 
                                                         <tr>
                                                             <td>Termite Resistance</td>
-                                                            <td><span class="badge-best">High</span></td>
-                                                            <td>Moderate</td>
-                                                            <td>Moderate</td>
+                                                            <td><span class="badge-best">Termite and pest proof</span></td>
+                                                            <td>Resistant</td>
+                                                            <td>Resistant</td>
                                                         </tr>
 
                                                         <tr>
