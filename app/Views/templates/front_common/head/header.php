@@ -55,7 +55,7 @@
                                                 else:
                                                     ?>
                                                     <!-- Fallback static products -->
-                                                    <li><button class="nav-link active" data-bs-toggle="pill"
+                                                    <li><button class="nav-link active " data-bs-toggle="pill"
                                                             data-bs-target="#tab1">Hardwood Plywood</button></li>
                                                     <li><button class="nav-link" data-bs-toggle="pill"
                                                             data-bs-target="#tab2">Marine Plywood</button></li>

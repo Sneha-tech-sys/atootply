@@ -1,4 +1,4 @@
-<main>
+<main class="overflow-hidden">
     <!-- <div class="modal fade pageloader" id="welcomePopup" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content contact-sec">

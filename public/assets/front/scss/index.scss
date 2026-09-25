@@ -233,6 +233,7 @@ p {
 
       .navbar-nav {
         flex-direction: column;
+        
 
         .nav-link {
           display: block;
@@ -284,6 +285,7 @@ p {
     .nav-link {
       font-size: 25px;
       color: $b-dark !important;
+      text-align: left;
 
       &.active {
         background: none !important;
@@ -2800,25 +2802,7 @@ p {
         box-shadow: 0 0 20px #f6b42d;
       }
 
-      &:nth-child(1) {
-        top: 40px;
-        left: 80px;
-      }
 
-      &:nth-child(2) {
-        top: 140px;
-        left: 250px;
-      }
-
-      &:nth-child(3) {
-        top: 200px;
-        left: 100px;
-      }
-
-      &:nth-child(4) {
-        top: 320px;
-        left: 280px;
-      }
     }
   }
   .testimonial-card {
@@ -3527,7 +3511,7 @@ p {
   }
 }
 .location-section {
-  padding: 60px 0;
+  // padding: 60px 0;
   background: #fafafa;
 
   h4 {
@@ -5131,9 +5115,6 @@ table tbody tr:hover td {
 
 @media (max-width: 575.98px) {
   .choice-slider {
-    &::after {
-      display: none;
-    }
 
     .timeline {
       display: flex;
@@ -5152,6 +5133,7 @@ table tbody tr:hover td {
         font-size: 14px;
         border: 1px solid #ddd;
         border-radius: 50%;
+
         display: flex;
         align-items: center;
         justify-content: center;
@@ -5172,6 +5154,7 @@ table tbody tr:hover td {
     .cards-wrapper {
       height: auto !important;
       overflow: visible !important;
+
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -5180,6 +5163,7 @@ table tbody tr:hover td {
     .solution-card {
       position: relative !important;
       inset: auto !important;
+
       opacity: 1 !important;
       visibility: visible !important;
       transform: none !important;
@@ -5187,35 +5171,8 @@ table tbody tr:hover td {
       background: #f8f8f8;
       padding: 20px;
       border-radius: 16px;
+
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .card-content {
-      .card-img {
-        margin-top: 20px;
-
-        img {
-          width: 100%;
-          border-radius: 12px;
-        }
-      }
-
-      h2 {
-        font-size: 24px;
-        margin-bottom: 15px;
-      }
-
-      ul {
-        margin: 0;
-        padding-left: 18px;
-
-        li {
-          color: #666;
-          font-size: 14px;
-          line-height: 1.7;
-          margin-bottom: 8px;
-        }
-      }
     }
   }
 }

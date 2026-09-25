@@ -276,7 +276,7 @@
                 </div>
             </div>
             <!-- Location Section -->
-            <div class="location-section">
+            <div class="location-section pb-5">
                 <h4 class="text-center mb-4">All Location</h4>
 
                 <div class="container row g-3">
