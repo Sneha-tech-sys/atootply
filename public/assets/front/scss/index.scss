@@ -3668,7 +3668,7 @@ p {
 //product-details
 .details-hero {
   .breadcrumb {
-    justify-content: flex-start; // ✅ main fix
+    justify-content: flex-start; 
     text-align: left;
     padding-left: 0;
 
@@ -5008,6 +5008,39 @@ table tbody tr:hover td {
     }
   }
 }
+@media (max-width: 1300px) {
+  .choice-slider {
+      &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 200px;
+    z-index: 1;
+  }
+    
+    .section-title{
+     font-size: 2rem;
+    }
+
+    .cards-wrapper {
+      height: 700px;
+    }
+
+    .solution-card {
+      padding: 30px;
+
+      h2 {
+        font-size: 1.8rem;
+      }
+      p{
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
 
 @media (max-width: 991.98px) {
   .choice-slider {

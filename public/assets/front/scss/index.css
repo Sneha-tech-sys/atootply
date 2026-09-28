@@ -4098,6 +4098,32 @@ table tbody tr:hover td {
   }
 }
 
+@media (max-width: 1300px) {
+  .choice-slider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 200px;
+    z-index: 1;
+  }
+  .choice-slider .section-title {
+    font-size: 2rem;
+  }
+  .choice-slider .cards-wrapper {
+    height: 700px;
+  }
+  .choice-slider .solution-card {
+    padding: 30px;
+  }
+  .choice-slider .solution-card h2 {
+    font-size: 1.8rem;
+  }
+  .choice-slider .solution-card p {
+    font-size: 0.8rem;
+  }
+}
 @media (max-width: 991.98px) {
   .choice-slider::after {
     display: none !important;

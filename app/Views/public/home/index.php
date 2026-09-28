@@ -185,7 +185,6 @@
         </div>
     </section>
 
-
     <section class="choice-slider pt-md-5 py-3">
         <div class="container">
 
