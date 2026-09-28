@@ -416,6 +416,160 @@ const partnerSwiper = new Swiper(".partnerSwiper", {
   },
 });
 
+// gsap.registerPlugin(ScrollTrigger);
+
+// const cards = gsap.utils.toArray(".solution-card");
+// const numbers = gsap.utils.toArray(".timeline-item");
+
+// const mm = gsap.matchMedia();
+
+// mm.add(
+//   {
+//     // Desktop / tablet
+//     desktop: "(min-width: 768px)",
+
+//     // Mobile
+//     mobile: "(max-width: 767.98px)",
+//   },
+//   (context) => {
+//     const { desktop, mobile } = context.conditions;
+
+//     if (mobile) {
+   
+//       gsap.set(cards, {
+//         clearProps: "all",
+//       });
+
+//       cards.forEach((card) => {
+//         gsap.set(card, {
+//           clearProps: "all",
+//           opacity: 1,
+//           visibility: "visible",
+//           y: 0,
+//           x: 0,
+//           zIndex: "auto",
+//         });
+//       });
+
+//       numbers.forEach((item) => {
+//         item.classList.remove("active");
+//       });
+
+//       if (numbers[0]) {
+//         numbers[0].classList.add("active");
+//       }
+
+//       return;
+//     }
+
+
+//     if (desktop) {
+
+//       // Initial state
+//       cards.forEach((card, i) => {
+//         gsap.set(card, {
+//           y: i === 0 ? 0 : 80,
+//           opacity: i === 0 ? 1 : 0,
+//           autoAlpha: i === 0 ? 1 : 0,
+//           zIndex: cards.length - i,
+//         });
+//       });
+
+//       numbers.forEach((item) => {
+//         item.classList.remove("active");
+//       });
+
+//       if (numbers[0]) {
+//         numbers[0].classList.add("active");
+//       }
+
+//       const scrollDistance = (cards.length - 1) * 600;
+
+//       const tl = gsap.timeline({
+//         scrollTrigger: {
+//           trigger: ".choice-slider",
+//           start: "top top",
+//           end: `+=${scrollDistance}`,
+//           pin: true,
+//           scrub: 1,
+//           anticipatePin: 1,
+//           invalidateOnRefresh: true,
+//         },
+//       });
+
+//       tl.to({}, {
+//         duration: 1,
+//       });
+
+//       cards.forEach((card, i) => {
+
+//         if (i === 0) return;
+
+//         tl.to(cards[i - 1], {
+//           y: -80,
+//           opacity: 0,
+//           autoAlpha: 0,
+//           duration: 1,
+//         });
+
+//         tl.to(
+//           card,
+//           {
+//             y: 0,
+//             opacity: 1,
+//             autoAlpha: 1,
+//             duration: 1,
+//           },
+//           "<"
+//         );
+//       });
+
+
+//       tl.to({}, {
+//         duration: 1.5,
+//       });
+
+//       ScrollTrigger.create({
+//         trigger: ".choice-slider",
+//         start: "top top",
+//         end: `+=${scrollDistance}`,
+//         scrub: true,
+
+//         onUpdate: (self) => {
+
+//           const progress = self.progress;
+
+//           let activeIndex = Math.floor(
+//             progress * cards.length
+//           );
+
+//           if (activeIndex >= cards.length) {
+//             activeIndex = cards.length - 1;
+//           }
+
+//           if (activeIndex < 0) {
+//             activeIndex = 0;
+//           }
+
+//           if (
+//             numbers[activeIndex] &&
+//             !numbers[activeIndex].classList.contains("active")
+//           ) {
+
+//             numbers.forEach((item) => {
+//               item.classList.remove("active");
+//             });
+
+//             numbers[activeIndex].classList.add("active");
+//           }
+//         },
+//       });
+
+//       ScrollTrigger.refresh();
+//     }
+//   }
+// );
+
 gsap.registerPlugin(ScrollTrigger);
 
 const cards = gsap.utils.toArray(".solution-card");
@@ -425,25 +579,26 @@ const mm = gsap.matchMedia();
 
 mm.add(
   {
-    // Desktop / tablet
-    desktop: "(min-width: 768px)",
-
     // Mobile
     mobile: "(max-width: 767.98px)",
+
+    // Desktop (everything above 768px) → uses .choice-slider (previous behavior)
+    desktop: "(min-width: 768px)",
+
+    // ONLY 1200px – 1300px → uses #scrollmain (new behavior)
+    pinnedRange: "(min-width: 1200px) and (max-width: 1300px)",
   },
   (context) => {
-    const { desktop, mobile } = context.conditions;
+    const { mobile, desktop, pinnedRange } = context.conditions;
 
-    // ==========================================
-    // MOBILE
-    // ==========================================
+    /* =========================================================
+       MOBILE  →  same as previous code
+    ========================================================= */
     if (mobile) {
-      // Remove any GSAP inline styles from cards
       gsap.set(cards, {
         clearProps: "all",
       });
 
-      // Make all cards visible on mobile
       cards.forEach((card) => {
         gsap.set(card, {
           clearProps: "all",
@@ -455,7 +610,6 @@ mm.add(
         });
       });
 
-      // Mobile: first timeline item active
       numbers.forEach((item) => {
         item.classList.remove("active");
       });
@@ -464,17 +618,14 @@ mm.add(
         numbers[0].classList.add("active");
       }
 
-      // IMPORTANT:
-      // No ScrollTrigger / pinning on mobile.
       return;
     }
 
-
-    // ==========================================
-    // DESKTOP / TABLET
-    // ==========================================
-    if (desktop) {
-
+    /* =========================================================
+       DESKTOP (all widths except 1200–1300)
+       → uses .choice-slider exactly like previous code
+    ========================================================= */
+    if (desktop && !pinnedRange) {
       // Initial state
       cards.forEach((card, i) => {
         gsap.set(card, {
@@ -485,7 +636,6 @@ mm.add(
         });
       });
 
-      // First timeline item active
       numbers.forEach((item) => {
         item.classList.remove("active");
       });
@@ -495,10 +645,6 @@ mm.add(
       }
 
       const scrollDistance = (cards.length - 1) * 600;
-
-      // ==========================================
-      // MAIN PINNED TIMELINE
-      // ==========================================
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -512,17 +658,13 @@ mm.add(
         },
       });
 
-      // Initial pause
       tl.to({}, {
         duration: 1,
       });
 
-      // Card transitions
       cards.forEach((card, i) => {
-
         if (i === 0) return;
 
-        // Previous card goes up
         tl.to(cards[i - 1], {
           y: -80,
           opacity: 0,
@@ -530,7 +672,6 @@ mm.add(
           duration: 1,
         });
 
-        // Current card comes in
         tl.to(
           card,
           {
@@ -543,15 +684,9 @@ mm.add(
         );
       });
 
-      // Final pause
       tl.to({}, {
         duration: 1.5,
       });
-
-
-      // ==========================================
-      // TIMELINE NUMBER ACTIVE STATE
-      // ==========================================
 
       ScrollTrigger.create({
         trigger: ".choice-slider",
@@ -560,12 +695,9 @@ mm.add(
         scrub: true,
 
         onUpdate: (self) => {
-
           const progress = self.progress;
 
-          let activeIndex = Math.floor(
-            progress * cards.length
-          );
+          let activeIndex = Math.floor(progress * cards.length);
 
           if (activeIndex >= cards.length) {
             activeIndex = cards.length - 1;
@@ -579,7 +711,107 @@ mm.add(
             numbers[activeIndex] &&
             !numbers[activeIndex].classList.contains("active")
           ) {
+            numbers.forEach((item) => {
+              item.classList.remove("active");
+            });
 
+            numbers[activeIndex].classList.add("active");
+          }
+        },
+      });
+
+      ScrollTrigger.refresh();
+    }
+
+    /* =========================================================
+       ONLY 1200px – 1300px  →  uses #scrollmain
+    ========================================================= */
+    if (pinnedRange) {
+      // Initial state
+      cards.forEach((card, i) => {
+        gsap.set(card, {
+          y: i === 0 ? 0 : 80,
+          opacity: i === 0 ? 1 : 0,
+          autoAlpha: i === 0 ? 1 : 0,
+          zIndex: cards.length - i,
+        });
+      });
+
+      numbers.forEach((item) => {
+        item.classList.remove("active");
+      });
+
+      if (numbers[0]) {
+        numbers[0].classList.add("active");
+      }
+
+      const scrollDistance = (cards.length - 1) * 600;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#scrollmain",       // ← ID where scroll stops
+          start: "top top",
+          end: `+=${scrollDistance}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tl.to({}, {
+        duration: 1,
+      });
+
+      cards.forEach((card, i) => {
+        if (i === 0) return;
+
+        tl.to(cards[i - 1], {
+          y: -80,
+          opacity: 0,
+          autoAlpha: 0,
+          duration: 1,
+        });
+
+        tl.to(
+          card,
+          {
+            y: 0,
+            opacity: 1,
+            autoAlpha: 1,
+            duration: 1,
+          },
+          "<"
+        );
+      });
+
+      tl.to({}, {
+        duration: 1.5,
+      });
+
+      ScrollTrigger.create({
+        trigger: "#scrollmain",         // ← same ID
+        start: "top top",
+        end: `+=${scrollDistance}`,
+        scrub: true,
+
+        onUpdate: (self) => {
+          const progress = self.progress;
+
+          let activeIndex = Math.floor(progress * cards.length);
+
+          if (activeIndex >= cards.length) {
+            activeIndex = cards.length - 1;
+          }
+
+          if (activeIndex < 0) {
+            activeIndex = 0;
+          }
+
+          if (
+            numbers[activeIndex] &&
+            !numbers[activeIndex].classList.contains("active")
+          ) {
             numbers.forEach((item) => {
               item.classList.remove("active");
             });

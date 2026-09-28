@@ -4111,9 +4111,6 @@ table tbody tr:hover td {
   .choice-slider .section-title {
     font-size: 2rem;
   }
-  .choice-slider .cards-wrapper {
-    height: 700px;
-  }
   .choice-slider .solution-card {
     padding: 30px;
   }

@@ -201,10 +201,10 @@
                 </div>
             </div>
 
-            <div class="row ">
+            <div class="row" id="scrollmain">
 
                 <!-- Left Timeline -->
-                <div class="col-lg-2 ">
+                <div class="col-lg-2">
                     <div class="timeline">
                         <div class="timeline-item active">01</div>
                         <div class="timeline-item">02</div>
