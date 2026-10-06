@@ -396,7 +396,7 @@
     <!-- Description & Specifications Tabs -->
     <section class=" productlist mb-5">
         <div class="container productdetails">
-            <ul class="nav nav-tabs border-0 collections-tabs" id="collectionsTab" role="tablist">
+            <!-- <ul class="nav nav-tabs border-0 collections-tabs" id="collectionsTab" role="tablist">
                 <?php if (!empty($product['descriptions'])): ?>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link text-decoration-none active" data-bs-toggle="tab"
@@ -414,7 +414,7 @@
                         </button>
                     </li>
                 <?php endif; ?>
-            </ul>
+            </ul> -->
 
             <div class="tab-content mt-md-5 mt-5">
                 <!-- Description Tab -->

@@ -165,7 +165,6 @@
         </div>
     </section>
 
-
     <section class="luxury-icon">
         <div class="swiper imglogoSwiper  py-1">
             <div class="swiper-wrapper">
@@ -188,7 +187,6 @@
     <section class="choice-slider pt-md-5 py-3">
         <div class="container">
 
-            <!-- Top Content -->
             <div class="row align-items-center mb-5">
                 <div class="col-lg-5">
                     <h2 class="section-title fw-light">
@@ -302,6 +300,32 @@
                         <div class="solution-card">
                             <div class="row justify-content-between card-content">
                                 <div class="col-lg-6 mb-4">
+                                    <h2 class="section-title fw-light ">Precision in Every Panel</h2>
+                                    <h6 class="mb-3">  Calibrated, consistent, and smooth, because the quality of the install depends on the quality of the board.
+</h6>
+                                    <p> Interior finishes are only as clean as the panels underneath them. Both side calibrated Ply with four times pressed technology, uniform bonding, and consistent batch quality make installation cleaner, faster, and easier for every carpenter or contractor on site.
+
+                                    </p>
+                                    <ul>
+                                        <li>Both side calibrated panels for smooth, accurate fitting</li>
+                                        <li>Uniform bonding strength across every sheet in every batch</li>
+                                        <li>Four times pressed technology.</li>
+                                        <li>Smooth surface finish ready for laminate, veneer, or paint</li>
+                                        <li>High tolerance manufacturing, no surprises mid project</li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card-img h-100">
+                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
+                                            alt="Quality Banner" class=" img-fluid ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="row justify-content-between card-content">
+                                <div class="col-lg-6 mb-4">
                                     <h2 class="section-title fw-light ">Reliable Supply, Every Time</h2>
                                     <h6 class="mb-3">100+ dealers across India. Honest stock. Real delivery timelines. Because the best Plywood fails a project if it doesn't arrive when it should.</h6>
                                     <p>Material supply isn't a footnote, it's a project dependency. With a pan India dealer network, consistent availability, and delivery timelines that actually hold, we make sure that's one less thing to worry about.
@@ -323,36 +347,7 @@
                             </div>
                         </div>
 
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
-                                    <h6 class="mb-3"> ISI marked. Internationally compliant. What you install is
-                                        verified, not just claimed.</h6>
-                                    <p> Our products don't need you to take our word for it. Every product carries
-                                        independent certification from India's BIS standards and international bodies,
-                                        giving contractors, designers, and homeowners real confidence before
-                                        installation.
-                                    </p>
-                                    <ul>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                        <li>We manage every aspect of your furnituring projects saving your time and
-                                            resources.</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
 
                     </div>
                 </div>
