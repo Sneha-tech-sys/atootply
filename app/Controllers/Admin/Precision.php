@@ -2,12 +2,13 @@
 
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 use App\Models\PrecisionSectionModel;
 use App\Models\PrecisionTabModel;
 use App\Models\PrecisionTabPointModel;
+use App\Libraries\FileUploadSecurity;
 
-class Precision extends BaseController
+class Precision extends AdminBaseController
 {
     public function index()
     {
@@ -84,12 +85,14 @@ class Precision extends BaseController
             'status' => $this->request->getPost('status')
         ];
 
-        // Handle image upload
+        // Handle image upload with FileUploadSecurity
         $image = $this->request->getFile('image');
-        if ($image && $image->isValid() && !$image->hasMoved()) {
-            $newName = 'precision_' . time() . '_' . $image->getRandomName();
-            $image->move('uploads/precision/', $newName);
-            $data['image'] = $newName;
+        if ($image && $image->isValid()) {
+            $uploadResult = FileUploadSecurity::uploadImage($image, 'uploads/precision/');
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['message']);
+            }
+            $data['image'] = $uploadResult['filename'];
             $data['image_alt'] = $this->request->getPost('image_alt');
         }
 
@@ -136,24 +139,26 @@ class Precision extends BaseController
             'status' => $this->request->getPost('status')
         ];
 
-        // Handle image upload
+        // Handle image upload with FileUploadSecurity
         $image = $this->request->getFile('image');
-        if ($image && $image->isValid() && !$image->hasMoved()) {
+        if ($image && $image->isValid()) {
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/precision/' . $oldImage)) {
-                unlink('uploads/precision/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/precision/' . $oldImage);
             }
-            $newName = 'precision_' . time() . '_' . $image->getRandomName();
-            $image->move('uploads/precision/', $newName);
-            $data['image'] = $newName;
+            $uploadResult = FileUploadSecurity::uploadImage($image, 'uploads/precision/');
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['message']);
+            }
+            $data['image'] = $uploadResult['filename'];
             $data['image_alt'] = $this->request->getPost('image_alt');
         }
 
         // Handle remove image
         if ($this->request->getPost('remove_image') == '1') {
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/precision/' . $oldImage)) {
-                unlink('uploads/precision/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/precision/' . $oldImage);
             }
             $data['image'] = null;
             $data['image_alt'] = null;
@@ -169,8 +174,8 @@ class Precision extends BaseController
         $tabModel = new PrecisionTabModel();
         $tab = $tabModel->find($id);
 
-        if ($tab && $tab['image'] && file_exists('uploads/precision/' . $tab['image'])) {
-            unlink('uploads/precision/' . $tab['image']);
+        if ($tab && $tab['image']) {
+            FileUploadSecurity::safeDelete('uploads/precision/' . $tab['image']);
         }
 
         $tabModel->delete($id);
@@ -192,26 +197,23 @@ class Precision extends BaseController
         return view('admin/precision/add_point', $data);
     }
 
-    // Save Point - Super Simplified (without image)
+    // Save Point
     public function savePoint()
     {
         $tab_id = $this->request->getPost('tab_id');
         $point_text = $this->request->getPost('point_text');
         $order = $this->request->getPost('order');
 
-        // Prepare image name
         $imageName = null;
         $image = $this->request->getFile('image');
-        if ($image && $image->isValid() && !$image->hasMoved()) {
-            $path = 'uploads/precision/points/';
-            if (!is_dir($path))
-                mkdir($path, 0777, true);
-
-            $imageName = time() . '_' . $image->getRandomName();
-            $image->move($path, $imageName);
+        if ($image && $image->isValid()) {
+            $uploadResult = FileUploadSecurity::uploadImage($image, 'uploads/precision/points/');
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['message']);
+            }
+            $imageName = $uploadResult['filename'];
         }
 
-        // Direct database insert
         $db = \Config\Database::connect();
         $db->table('tbl_precision_tab_points')->insert([
             'tab_id' => $tab_id,
@@ -223,7 +225,7 @@ class Precision extends BaseController
         return redirect()->to('/admin/precision/edit-tab/' . $tab_id)->with('message', 'Point added successfully');
     }
 
-    // Update Point - Direct Database Update
+    // Update Point
     public function updatePoint($id)
     {
         $db = \Config\Database::connect();
@@ -237,31 +239,30 @@ class Precision extends BaseController
             'order' => $order
         ];
 
-        // Upload new image
+        // Upload new image with FileUploadSecurity
         $image = $this->request->getFile('image');
-        if ($image && $image->isValid() && !$image->hasMoved()) {
-            // Delete old image
+        if ($image && $image->isValid()) {
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/precision/points/' . $oldImage)) {
-                unlink('uploads/precision/points/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/precision/points/' . $oldImage);
             }
 
-            $path = 'uploads/precision/points/';
-            $imageName = time() . '_' . $image->getRandomName();
-            $image->move($path, $imageName);
-            $data['image'] = $imageName;
+            $uploadResult = FileUploadSecurity::uploadImage($image, 'uploads/precision/points/');
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['message']);
+            }
+            $data['image'] = $uploadResult['filename'];
         }
 
         // Remove image if checked
         if ($this->request->getPost('remove_image') == '1') {
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/precision/points/' . $oldImage)) {
-                unlink('uploads/precision/points/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/precision/points/' . $oldImage);
             }
             $data['image'] = null;
         }
 
-        $db = \Config\Database::connect();
         $db->table('tbl_precision_tab_points')->where('id', $id)->update($data);
 
         return redirect()->to('/admin/precision/edit-tab/' . $point['tab_id'])->with('message', 'Point updated successfully');
@@ -273,8 +274,8 @@ class Precision extends BaseController
         $db = \Config\Database::connect();
         $point = $db->table('tbl_precision_tab_points')->where('id', $id)->get()->getRowArray();
 
-        if ($point && $point['image'] && file_exists('uploads/precision/points/' . $point['image'])) {
-            unlink('uploads/precision/points/' . $point['image']);
+        if ($point && $point['image']) {
+            FileUploadSecurity::safeDelete('uploads/precision/points/' . $point['image']);
         }
 
         $db->table('tbl_precision_tab_points')->where('id', $id)->delete();
@@ -300,7 +301,7 @@ class Precision extends BaseController
         return view('admin/precision/edit_point', $data);
     }
 
-    // Update Point (with image upload)
+    // Update Order
     public function updateOrder()
     {
         $orders = $this->request->getPost('orders');

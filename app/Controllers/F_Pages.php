@@ -26,8 +26,11 @@ class F_Pages extends BaseController
         $about = $aboutModel->getAboutData();
 
         // Decode founders if it's a string
-        if (is_string($about['founders'])) {
+        if (isset($about['founders']) && is_string($about['founders'])) {
             $about['founders'] = json_decode($about['founders'], true);
+        }
+        if (isset($about['craft_features']) && is_string($about['craft_features'])) {
+            $about['craft_features'] = json_decode($about['craft_features'], true);
         }
         $data['about'] = $about;
         $data['home'] = model(HomePageModel::class)->first();

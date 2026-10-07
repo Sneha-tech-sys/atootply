@@ -344,10 +344,13 @@
 </form>
 <script src="https://cdn.ckeditor.com/ckeditor5/38.0.1/classic/ckeditor.js"></script>
 <script>
-    ClassicEditor.create(document.querySelector('#footer_text')).catch(error => console.error(error));
-    ClassicEditor.create(document.querySelector('#terms_text')).catch(error => console.error(error));
-    ClassicEditor.create(document.querySelector('#policy_text')).catch(error => console.error(error));
-    ClassicEditor.create(document.querySelector('#return_text')).catch(error => console.error(error));
+    const secureSettingsEditorConfig = {
+        toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', 'insertTable', 'undo', 'redo']
+    };
+    ClassicEditor.create(document.querySelector('#footer_text'), secureSettingsEditorConfig).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#terms_text'), secureSettingsEditorConfig).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#policy_text'), secureSettingsEditorConfig).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#return_text'), secureSettingsEditorConfig).catch(error => console.error(error));
 // Social Links Management
 function addSocialRow() {
     const container = document.getElementById('socialLinksContainer');

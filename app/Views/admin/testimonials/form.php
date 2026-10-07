@@ -50,8 +50,8 @@
                 <div class="card-body">
                     <div class="mb-3">
                         <label>Client Photo</label>
-                        <input type="file" class="form-control" name="image" accept="image/*">
-                        <small class="text-muted">Allowed: JPG, PNG, WEBP (Max: 2MB)</small>
+                        <input type="file" class="form-control" name="image" accept="image/jpeg,image/png,image/webp">
+                        <small class="text-muted">Allowed: JPG, JPEG, PNG, WEBP (Max: 2MB)</small>
 
                         <?php if (!empty($row['image'])): ?>
                             <div class="mt-3 text-center">

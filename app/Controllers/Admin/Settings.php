@@ -1,12 +1,12 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 use App\Models\SettingModel;
+use App\Libraries\FileUploadSecurity;
 
-class Settings extends BaseController
+class Settings extends AdminBaseController
 {
-
     public function index()
     {
         $model = new SettingModel();
@@ -21,15 +21,15 @@ class Settings extends BaseController
 
         // Handle Tikkers (JSON)
         $tikkersText = $this->request->getPost('tikkers');
-        $tikkersArray = array_filter(array_map('trim', explode("\n", $tikkersText)));
+        $tikkersArray = array_values(array_filter(array_map('trim', explode("\n", $tikkersText))));
 
         // Handle Contact Numbers (JSON)
         $contactNumbers = $this->request->getPost('contact_numbers');
-        $numbersArray = array_filter(array_map('trim', explode("\n", $contactNumbers)));
+        $numbersArray = array_values(array_filter(array_map('trim', explode("\n", $contactNumbers))));
 
         // Handle Contact Emails (JSON)
         $contactEmails = $this->request->getPost('contact_emails');
-        $emailsArray = array_filter(array_map('trim', explode("\n", $contactEmails)));
+        $emailsArray = array_values(array_filter(array_map('trim', explode("\n", $contactEmails))));
 
         // Handle Social Links (JSON)
         $platforms = $this->request->getPost('social_platform');
@@ -76,26 +76,29 @@ class Settings extends BaseController
             'social_links' => json_encode($socialLinks)
         ];
 
-        // Handle USP Icons (Image upload)
+        // Handle USP Icons (Image upload with FileUploadSecurity)
         for ($i = 1; $i <= 4; $i++) {
             $uspIcon = $this->request->getFile("usp_icon_$i");
-            if ($uspIcon && $uspIcon->isValid() && !$uspIcon->hasMoved()) {
-                $newName = 'usp_icon_' . $i . '_' . time() . '.' . $uspIcon->getExtension();
-                $uspIcon->move('uploads/settings/usp/', $newName);
-                $data["usp_icon$i"] = $newName;
+            if ($uspIcon && $uspIcon->isValid()) {
+                $uploadResult = FileUploadSecurity::uploadImage($uspIcon, 'uploads/settings/usp/');
+                if (!$uploadResult['success']) {
+                    return redirect()->back()->withInput()->with('error', "USP Icon $i: " . $uploadResult['message']);
+                }
+
+                $data["usp_icon$i"] = $uploadResult['filename'];
 
                 // Delete old icon
                 $oldIcon = $this->request->getPost("old_usp_icon_$i");
-                if ($oldIcon && file_exists('uploads/settings/usp/' . $oldIcon)) {
-                    unlink('uploads/settings/usp/' . $oldIcon);
+                if ($oldIcon) {
+                    FileUploadSecurity::safeDelete('uploads/settings/usp/' . $oldIcon);
                 }
             }
 
             // Handle remove icon checkbox
             if ($this->request->getPost("remove_usp_icon_$i") == '1') {
                 $oldIcon = $this->request->getPost("old_usp_icon_$i");
-                if ($oldIcon && file_exists('uploads/settings/usp/' . $oldIcon)) {
-                    unlink('uploads/settings/usp/' . $oldIcon);
+                if ($oldIcon) {
+                    FileUploadSecurity::safeDelete('uploads/settings/usp/' . $oldIcon);
                 }
                 $data["usp_icon$i"] = null;
             }
@@ -103,64 +106,70 @@ class Settings extends BaseController
 
         // Handle Header Logo Upload
         $headerLogo = $this->request->getFile('header_logo');
-        if ($headerLogo && $headerLogo->isValid() && !$headerLogo->hasMoved()) {
-            $newName = 'header_logo_' . time() . '.' . $headerLogo->getExtension();
-            $headerLogo->move('uploads/settings/', $newName);
-            $data['header_logo'] = $newName;
+        if ($headerLogo && $headerLogo->isValid()) {
+            $logoResult = FileUploadSecurity::uploadImage($headerLogo, 'uploads/settings/');
+            if (!$logoResult['success']) {
+                return redirect()->back()->withInput()->with('error', 'Header Logo: ' . $logoResult['message']);
+            }
+            $data['header_logo'] = $logoResult['filename'];
 
             $oldLogo = $this->request->getPost('old_header_logo');
-            if ($oldLogo && file_exists('uploads/settings/' . $oldLogo)) {
-                unlink('uploads/settings/' . $oldLogo);
+            if ($oldLogo) {
+                FileUploadSecurity::safeDelete('uploads/settings/' . $oldLogo);
             }
         }
 
         // Handle Footer Logo Upload
         $footerLogo = $this->request->getFile('footer_logo');
-        if ($footerLogo && $footerLogo->isValid() && !$footerLogo->hasMoved()) {
-            $newName = 'footer_logo_' . time() . '.' . $footerLogo->getExtension();
-            $footerLogo->move('uploads/settings/', $newName);
-            $data['footer_logo'] = $newName;
+        if ($footerLogo && $footerLogo->isValid()) {
+            $fLogoResult = FileUploadSecurity::uploadImage($footerLogo, 'uploads/settings/');
+            if (!$fLogoResult['success']) {
+                return redirect()->back()->withInput()->with('error', 'Footer Logo: ' . $fLogoResult['message']);
+            }
+            $data['footer_logo'] = $fLogoResult['filename'];
 
             $oldLogo = $this->request->getPost('old_footer_logo');
-            if ($oldLogo && file_exists('uploads/settings/' . $oldLogo)) {
-                unlink('uploads/settings/' . $oldLogo);
+            if ($oldLogo) {
+                FileUploadSecurity::safeDelete('uploads/settings/' . $oldLogo);
             }
         }
 
         // Handle Favicon Upload
         $favicon = $this->request->getFile('favicon');
-        if ($favicon && $favicon->isValid() && !$favicon->hasMoved()) {
-            $newName = 'favicon_' . time() . '.' . $favicon->getExtension();
-            $favicon->move('uploads/settings/', $newName);
-            $data['favicon'] = $newName;
+        if ($favicon && $favicon->isValid()) {
+            $favResult = FileUploadSecurity::uploadImage($favicon, 'uploads/settings/');
+            if (!$favResult['success']) {
+                return redirect()->back()->withInput()->with('error', 'Favicon: ' . $favResult['message']);
+            }
+            $data['favicon'] = $favResult['filename'];
 
             $oldFavicon = $this->request->getPost('old_favicon');
-            if ($oldFavicon && file_exists('uploads/settings/' . $oldFavicon)) {
-                unlink('uploads/settings/' . $oldFavicon);
+            if ($oldFavicon) {
+                FileUploadSecurity::safeDelete('uploads/settings/' . $oldFavicon);
             }
         }
 
         // Remove logos if checkbox checked
         if ($this->request->getPost('remove_header_logo') == '1') {
             $oldLogo = $this->request->getPost('old_header_logo');
-            if ($oldLogo && file_exists('uploads/settings/' . $oldLogo)) {
-                unlink('uploads/settings/' . $oldLogo);
+            if ($oldLogo) {
+                FileUploadSecurity::safeDelete('uploads/settings/' . $oldLogo);
             }
             $data['header_logo'] = null;
         }
 
         if ($this->request->getPost('remove_footer_logo') == '1') {
             $oldLogo = $this->request->getPost('old_footer_logo');
-            if ($oldLogo && file_exists('uploads/settings/' . $oldLogo)) {
-                unlink('uploads/settings/' . $oldLogo);
+            if ($oldLogo) {
+                FileUploadSecurity::safeDelete('uploads/settings/' . $oldLogo);
             }
             $data['footer_logo'] = null;
         }
 
         if ($this->request->getPost('remove_favicon') == '1') {
             $oldFavicon = $this->request->getPost('old_favicon');
-            if ($oldFavicon && file_exists('uploads/settings/' . $oldFavicon)) {
-                unlink('uploads/settings/' . $oldFavicon);
+            if ($oldFavicon) {
+                FileUploadSecurity::safeDelete('uploads/settings/' . $oldFavicon);
             }
             $data['favicon'] = null;
         }
@@ -179,8 +188,8 @@ class Settings extends BaseController
         $settings = $model->find(1);
         $iconField = "usp_icon$index";
 
-        if ($settings && !empty($settings[$iconField]) && file_exists('uploads/settings/usp/' . $settings[$iconField])) {
-            unlink('uploads/settings/usp/' . $settings[$iconField]);
+        if ($settings && !empty($settings[$iconField])) {
+            FileUploadSecurity::safeDelete('uploads/settings/usp/' . $settings[$iconField]);
             $model->update(1, [$iconField => null]);
             return $this->response->setJSON(['success' => true]);
         }

@@ -73,9 +73,15 @@ class F_Product extends BaseController
         }
 
         // Decode JSON fields
-        $product['tags'] = json_decode($product['tags'], true);
-        $product['points'] = json_decode($product['points'], true);
-        $product['images'] = json_decode($product['images'], true);
+        $product['tags'] = json_decode($product['tags'] ?? '[]', true) ?: [];
+        $product['points'] = json_decode($product['points'] ?? '[]', true) ?: [];
+        $product['images'] = json_decode($product['images'] ?? '[]', true) ?: [];
+        $product['hero_icons'] = !empty($product['hero_icons']) ? json_decode($product['hero_icons'], true) : [];
+        $product['available_in'] = !empty($product['available_in']) ? json_decode($product['available_in'], true) : [];
+        $product['specifications_data'] = !empty($product['specifications_data']) ? json_decode($product['specifications_data'], true) : [];
+        $product['usp_features'] = !empty($product['usp_features']) ? json_decode($product['usp_features'], true) : [];
+        $product['applications'] = !empty($product['applications']) ? json_decode($product['applications'], true) : [];
+        $product['comparison_data'] = !empty($product['comparison_data']) ? json_decode($product['comparison_data'], true) : [];
 
         // Get FAQs for this product + general FAQs
         $faqs = $faqModel->where('product_id', $product['id'])

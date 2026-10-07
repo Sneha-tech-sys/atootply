@@ -99,8 +99,8 @@
                 <div class="card-body">
                     <div class="mb-3">
                         <label>Blog Image</label>
-                        <input type="file" class="form-control" name="image" accept="image/*" id="blogImage">
-                        <small class="text-muted">Allowed: JPG, PNG, WEBP, GIF (Max: 5MB)</small>
+                        <input type="file" class="form-control" name="image" accept="image/jpeg,image/png,image/webp" id="blogImage">
+                        <small class="text-muted">Allowed: JPG, JPEG, PNG, WEBP only (Max: 5MB)</small>
                         <small class="text-muted d-block">Recommended size: 800x500px</small>
                         
                         <?php if (!empty($row['image'])): ?>
@@ -213,8 +213,11 @@
 
 <script src="https://cdn.ckeditor.com/ckeditor5/38.0.1/classic/ckeditor.js"></script>
 <script>
-// CKEditor for blog content
-ClassicEditor.create(document.querySelector('#descriptions')).catch(error => console.error(error));
+// CKEditor for blog content (configured without arbitrary file upload plugins)
+const secureBlogEditorConfig = {
+    toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', 'insertTable', 'undo', 'redo']
+};
+ClassicEditor.create(document.querySelector('#descriptions'), secureBlogEditorConfig).catch(error => console.error(error));
 
 // Image preview
 $('#blogImage').on('change', function(e) {

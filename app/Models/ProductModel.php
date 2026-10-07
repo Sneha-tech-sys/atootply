@@ -23,7 +23,13 @@ class ProductModel extends Model
         'meta_title',
         'meta_desc',
         'status',
-        'order'
+        'order',
+        'hero_icons',
+        'available_in',
+        'specifications_data',
+        'usp_features',
+        'applications',
+        'comparison_data'
     ];
     protected $useTimestamps = true;
     protected $createdField = 'date_added';

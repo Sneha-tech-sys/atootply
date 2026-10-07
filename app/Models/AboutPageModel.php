@@ -28,7 +28,11 @@ class AboutPageModel extends Model
         'cards_title_3',
         'cards_brief_3',
         'cards_title_4',
-        'cards_brief_4'
+        'cards_brief_4',
+        'craft_title',
+        'craft_desc',
+        'craft_image',
+        'craft_features'
     ];
     protected $useTimestamps = true;
     protected $createdField = 'date_added';
@@ -55,17 +59,21 @@ class AboutPageModel extends Model
                 'cards_title_2' => 'Best Service',
                 'cards_title_3' => 'Expert Team',
                 'cards_title_4' => 'Customer Satisfaction',
-                'founders' => '[]' // Empty JSON array
+                'founders' => '[]',
+                'craft_features' => '[]'
             ];
             $this->insert($defaultData);
             $data = $this->find(1);
         }
 
         // Decode JSON founders
-        if ($data && isset($data['founders'])) {
-            $data['founders'] = json_decode($data['founders'], true);
-            if (!$data['founders'])
-                $data['founders'] = [];
+        if ($data && isset($data['founders']) && is_string($data['founders'])) {
+            $data['founders'] = json_decode($data['founders'], true) ?: [];
+        }
+
+        // Decode JSON craft_features
+        if ($data && isset($data['craft_features']) && is_string($data['craft_features'])) {
+            $data['craft_features'] = json_decode($data['craft_features'], true) ?: [];
         }
 
         return $data;

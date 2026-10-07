@@ -7,6 +7,11 @@ class Auth extends BaseController
 {
     public function index()
     {
+        $session = session();
+        if ($session->has('is_logged_in') && $session->get('is_logged_in') && $session->has('user_id')) {
+            return redirect()->to('/admin/dashboard');
+        }
+
         // Load the login form view
         return view('admin/auth/login');
     }

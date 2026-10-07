@@ -137,6 +137,8 @@
                                     class="material-icons">view_stream</i> <span>Settings</span></a></li>
                         <li> <a href="<?php echo base_url(); ?>admin/certificates" class="menu-toggle"><i
                                     class="material-icons">view_stream</i> <span>Certificates</span></a></li>
+                        <li> <a href="<?php echo base_url(); ?>admin/partners" class="menu-toggle"><i
+                                    class="material-icons">view_stream</i> <span>Partners</span></a></li>
 
                         <li> <a href="javascript:void(0);" class="menu-toggle"><i class="material-icons">list</i>
                                 <span>All Enquirys</span></a>

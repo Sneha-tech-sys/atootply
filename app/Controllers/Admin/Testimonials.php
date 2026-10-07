@@ -1,12 +1,12 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 use App\Models\TestimonialModel;
+use App\Libraries\FileUploadSecurity;
 
-class Testimonials extends BaseController
+class Testimonials extends AdminBaseController
 {
-
     public function index()
     {
         $model = new TestimonialModel();
@@ -45,35 +45,28 @@ class Testimonials extends BaseController
             'order' => $this->request->getPost('order')
         ];
 
-        // Handle Image Upload
+        // Handle Image Upload with FileUploadSecurity
         $image = $this->request->getFile('image');
-        if ($image && $image->isValid() && !$image->hasMoved()) {
-            // Validate image
-            if ($image->getSize() > 2048000) { // 2MB limit
-                return redirect()->back()->withInput()->with('error', 'Image size must be less than 2MB');
+        if ($image && $image->isValid()) {
+            $uploadResult = FileUploadSecurity::uploadImage($image, 'uploads/testimonials/');
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['message']);
             }
 
-            $allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
-            if (!in_array($image->getMimeType(), $allowedTypes)) {
-                return redirect()->back()->withInput()->with('error', 'Only JPG, PNG, WEBP images are allowed');
-            }
-
-            $newName = 'testimonial_' . time() . '_' . $image->getRandomName();
-            $image->move('uploads/testimonials/', $newName);
-            $data['image'] = $newName;
+            $data['image'] = $uploadResult['filename'];
 
             // Delete old image if exists
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/testimonials/' . $oldImage)) {
-                unlink('uploads/testimonials/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/testimonials/' . $oldImage);
             }
         }
 
         // Handle remove image checkbox
         if ($this->request->getPost('remove_image') == '1') {
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/testimonials/' . $oldImage)) {
-                unlink('uploads/testimonials/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/testimonials/' . $oldImage);
             }
             $data['image'] = null;
         }
@@ -94,9 +87,9 @@ class Testimonials extends BaseController
         $model = new TestimonialModel();
         $testimonial = $model->find($id);
 
-        // Delete image file
-        if ($testimonial && $testimonial['image'] && file_exists('uploads/testimonials/' . $testimonial['image'])) {
-            unlink('uploads/testimonials/' . $testimonial['image']);
+        // Delete image file safely
+        if ($testimonial && $testimonial['image']) {
+            FileUploadSecurity::safeDelete('uploads/testimonials/' . $testimonial['image']);
         }
 
         $model->delete($id);

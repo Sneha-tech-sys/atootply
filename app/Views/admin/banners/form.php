@@ -2,6 +2,7 @@
 <form method="post" action="<?= base_url('admin/banners/save') ?>" enctype="multipart/form-data">
     <input type="hidden" name="id" value="<?= $row['id'] ?? '' ?>">
     <input type="hidden" name="old_banner" value="<?= $row['banner'] ?? '' ?>">
+    <input type="hidden" name="old_tag_image" value="<?= $row['tag_image'] ?? '' ?>">
 
     <div class="row">
         <div class="col-md-6">
@@ -24,7 +25,8 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label>Banner Image</label>
-                <input type="file" class="form-control" name="banner" accept="image/*">
+                <input type="file" class="form-control" name="banner" accept="image/jpeg,image/png,image/webp">
+                <small class="text-muted">Strictly Allowed: JPG, JPEG, PNG, WEBP (Max: 5MB)</small>
                 <?php if (!empty($row['banner'])): ?>
                     <img src="<?= base_url('uploads/banners/' . $row['banner']) ?>" height="80" class="mt-2">
                 <?php endif; ?>
@@ -33,7 +35,8 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label>Tag Image (Icon)</label>
-                <input type="file" class="form-control" name="tag_image" accept="image/*">
+                <input type="file" class="form-control" name="tag_image" accept="image/jpeg,image/png,image/webp">
+                <small class="text-muted">Strictly Allowed: JPG, JPEG, PNG, WEBP (Max: 2MB)</small>
                 <?php if (!empty($row['tag_image'])): ?>
                     <img src="<?= base_url('uploads/banners/tags/' . $row['tag_image']) ?>" height="50" class="mt-2">
                 <?php endif; ?>

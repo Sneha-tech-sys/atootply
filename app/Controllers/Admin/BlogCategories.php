@@ -1,10 +1,10 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 use App\Models\BlogCategoryModel;
 
-class BlogCategories extends BaseController
+class BlogCategories extends AdminBaseController
 {
 
     public function index()

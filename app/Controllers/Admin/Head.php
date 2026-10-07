@@ -2,10 +2,10 @@
 
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 use App\Models\Head_model;
 use CodeIgniter\Exceptions\PageNotFoundException;
-class Head extends BaseController
+class Head extends AdminBaseController
 {
     public function index()
     {

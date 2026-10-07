@@ -1,10 +1,10 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
 use App\Models\BannerModel;
+use App\Libraries\FileUploadSecurity;
 
-class Banners extends BaseController
+class Banners extends AdminBaseController
 {
     public function index()
     {
@@ -27,35 +27,40 @@ class Banners extends BaseController
         $model = new BannerModel();
         $id = $this->request->getPost('id');
         $data = [
-            'title' => $this->request->getPost('title'),
-            'tag' => $this->request->getPost('tag'),
-            'alt' => $this->request->getPost('alt'),
-            'btn_link' => $this->request->getPost('btn_link'),
-            'btn_txt' => $this->request->getPost('btn_txt'),
-            'status' => $this->request->getPost('status'),
-            'order' => $this->request->getPost('order')
+            'title'    => trim((string)$this->request->getPost('title')),
+            'tag'      => trim((string)$this->request->getPost('tag')),
+            'alt'      => trim((string)$this->request->getPost('alt')),
+            'btn_link' => trim((string)$this->request->getPost('btn_link')),
+            'btn_txt'  => trim((string)$this->request->getPost('btn_txt')),
+            'status'   => (int)$this->request->getPost('status'),
+            'order'    => (int)$this->request->getPost('order')
         ];
 
-        // Handle banner image
+        // Handle banner image with strict validation (JPG, JPEG, PNG, WEBP)
         $file = $this->request->getFile('banner');
-        if ($file && $file->isValid() && !$file->hasMoved()) {
-            $newName = time() . '_' . $file->getRandomName();
-            $file->move('uploads/banners/', $newName);
-            $data['banner'] = $newName;
-
-            // Delete old image
-            $oldImage = $this->request->getPost('old_banner');
-            if ($oldImage && file_exists('uploads/banners/' . $oldImage)) {
-                unlink('uploads/banners/' . $oldImage);
+        if ($file && $file->isValid()) {
+            $uploadResult = FileUploadSecurity::uploadImage($file, 'uploads/banners/', 'banner', 5242880);
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['error']);
             }
+            $data['banner'] = $uploadResult['filename'];
+
+            // Delete old image safely
+            $oldImage = $this->request->getPost('old_banner');
+            FileUploadSecurity::safeDelete('uploads/banners/', $oldImage);
         }
 
-        // Handle tag image
+        // Handle tag image with strict validation
         $tagFile = $this->request->getFile('tag_image');
-        if ($tagFile && $tagFile->isValid() && !$tagFile->hasMoved()) {
-            $newTagName = time() . '_tag_' . $tagFile->getRandomName();
-            $tagFile->move('uploads/banners/tags/', $newTagName);
-            $data['tag_image'] = $newTagName;
+        if ($tagFile && $tagFile->isValid()) {
+            $tagUploadResult = FileUploadSecurity::uploadImage($tagFile, 'uploads/banners/tags/', 'tag', 2097152);
+            if (!$tagUploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $tagUploadResult['error']);
+            }
+            $data['tag_image'] = $tagUploadResult['filename'];
+
+            $oldTagImage = $this->request->getPost('old_tag_image');
+            FileUploadSecurity::safeDelete('uploads/banners/tags/', $oldTagImage);
         }
 
         if ($id) {
@@ -70,10 +75,15 @@ class Banners extends BaseController
     {
         $model = new BannerModel();
         $banner = $model->find($id);
-        if ($banner && $banner['banner'] && file_exists('uploads/banners/' . $banner['banner'])) {
-            unlink('uploads/banners/' . $banner['banner']);
+        if ($banner) {
+            if (!empty($banner['banner'])) {
+                FileUploadSecurity::safeDelete('uploads/banners/', $banner['banner']);
+            }
+            if (!empty($banner['tag_image'])) {
+                FileUploadSecurity::safeDelete('uploads/banners/tags/', $banner['tag_image']);
+            }
+            $model->delete($id);
         }
-        $model->delete($id);
-        return redirect()->to('/admin/banners')->with('message', 'Banner deleted');
+        return redirect()->to('/admin/banners')->with('message', 'Banner deleted successfully');
     }
 }

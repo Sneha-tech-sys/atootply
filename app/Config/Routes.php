@@ -37,6 +37,7 @@ use App\Controllers\Admin\Dashboard;
 use App\Controllers\Admin\Banners;
 use App\Controllers\Admin\HomePage;
 use App\Controllers\Admin\AboutPage;
+use App\Controllers\Admin\Partners;
 use App\Controllers\Admin\Certificates;
 use App\Controllers\Admin\ProductCategories;
 use App\Controllers\Admin\Products;
@@ -47,118 +48,149 @@ use App\Controllers\Admin\Blogs;
 use App\Controllers\Admin\Settings;
 use App\Controllers\Admin\Precision;
 
-// Admin routes
+// Public Admin Auth Routes
 $routes->get('admin/login', [Auth::class, 'index']);
 $routes->get('admin/logout', [Auth::class, 'logout']);
 $routes->post('admin/validate', [Auth::class, 'validate_credentials']);
-$routes->get('admin/dashboard', [Dashboard::class, 'index']);
 
-$routes->get('admin/head', [Head::class, 'index']);
-$routes->get('admin/head/add', [Head::class, 'new']);
-$routes->post('admin/head', [Head::class, 'create']);
-$routes->get('admin/head/(:segment)', [Head::class, 'edit']);
-$routes->post('admin/head-ed', [Head::class, 'update']);
+// Protected Admin Routes Group (Guarded by adminAuth filter)
+$routes->group('admin', ['filter' => 'adminAuth'], static function ($routes) {
+    // Root & Dashboard
+    $routes->get('/', [Dashboard::class, 'index']);
+    $routes->get('dashboard', [Dashboard::class, 'index']);
 
-$routes->get('admin/banners', [Banners::class, 'index']);
-$routes->get('admin/banners/form/(:any)', [Banners::class, 'form/$1']);
-$routes->get('admin/banners/form', [Banners::class, 'form']);
-$routes->post('admin/banners/save', [Banners::class, 'save']);
-$routes->get('admin/banners/delete/(:num)', [Banners::class, 'delete/$1']);
+    // Enquiries & Applications
+    $routes->get('contact-enquiries', [Dashboard::class, 'contact']);
+    $routes->get('career-enquiries', [Dashboard::class, 'career']);
+    $routes->get('ratings-feedback', [Dashboard::class, 'ratings']);
+    $routes->get('news-letter', [Dashboard::class, 'newsletter']);
+    $routes->get('update-rating-status/(:num)/(:num)', [Dashboard::class, 'updateRatingStatus/$1/$2']);
+    $routes->get('update-career-status/(:num)/(:num)', [Dashboard::class, 'updateCareerStatus/$1/$2']);
+    $routes->get('enquiry/delete/(:segment)/(:num)', [Dashboard::class, 'delete/$1/$2']);
 
-$routes->get('admin/homepage', [HomePage::class, 'index']);
-$routes->post('admin/homepage/save', [HomePage::class, 'save']);
+    // Head / SEO
+    $routes->get('head', [Head::class, 'index']);
+    $routes->get('head/add', [Head::class, 'new']);
+    $routes->post('head', [Head::class, 'create']);
+    $routes->get('head/(:segment)', [Head::class, 'edit']);
+    $routes->post('head-ed', [Head::class, 'update']);
 
-$routes->get('admin/aboutpage', [AboutPage::class, 'index']);
-$routes->post('admin/aboutpage/save', [AboutPage::class, 'save']);
-$routes->post('admin/aboutpage/removeFounderImage', [AboutPage::class, 'removeFounderImage']);
+    // Banners
+    $routes->get('banners', [Banners::class, 'index']);
+    $routes->get('banners/form/(:any)', [Banners::class, 'form']);
+    $routes->get('banners/form', [Banners::class, 'form']);
+    $routes->post('banners/save', [Banners::class, 'save']);
+    $routes->get('banners/delete/(:num)', [Banners::class, 'delete']);
 
-$routes->get('admin/certificates', [Certificates::class, 'index']);
-$routes->get('admin/certificates/form/(:any)', [Certificates::class, 'form/$1']);
-$routes->get('admin/certificates/form', [Certificates::class, 'form']);
-$routes->post('admin/certificates/save', [Certificates::class, 'save']);
-$routes->get('admin/certificates/delete/(:num)', [Certificates::class, 'delete/$1']);
-$routes->post('admin/certificates/toggleStatus', [Certificates::class, 'toggleStatus']);
-$routes->post('admin/certificates/updateOrder', [Certificates::class, 'updateOrder']);
+    // Home Page
+    $routes->get('homepage', [HomePage::class, 'index']);
+    $routes->get('home-page', [HomePage::class, 'index']);
+    $routes->post('homepage/save', [HomePage::class, 'save']);
+    $routes->post('home-page/save', [HomePage::class, 'save']);
 
-$routes->get('admin/product-categories', [ProductCategories::class, 'index']);
-$routes->get('admin/product-categories/form/(:any)', [ProductCategories::class, 'form/$1']);
-$routes->get('admin/product-categories/form', [ProductCategories::class, 'form']);
-$routes->post('admin/product-categories/save', [ProductCategories::class, 'save']);
-$routes->get('admin/product-categories/delete/(:num)', [ProductCategories::class, 'delete/$1']);
-$routes->post('admin/product-categories/toggleStatus', [ProductCategories::class, 'toggleStatus']);
-$routes->post('admin/product-categories/updateOrder', [ProductCategories::class, 'updateOrder']);
-$routes->post('admin/product-categories/checkSlug', [ProductCategories::class, 'checkSlug']);
-$routes->post('admin/product-categories/generateSlugAjax', [ProductCategories::class, 'generateSlugAjax']);
+    // About Page
+    $routes->get('aboutpage', [AboutPage::class, 'index']);
+    $routes->get('about-page', [AboutPage::class, 'index']);
+    $routes->post('aboutpage/save', [AboutPage::class, 'save']);
+    $routes->post('about-page/save', [AboutPage::class, 'save']);
+    $routes->post('aboutpage/removeFounderImage', [AboutPage::class, 'removeFounderImage']);
 
-// Products
-$routes->get('admin/products', [Products::class, 'index']);
-$routes->get('admin/products/form/(:any)', [Products::class, 'form/$1']);
-$routes->get('admin/products/form', [Products::class, 'form']);
-$routes->post('admin/products/save', [Products::class, 'save']);
-$routes->get('admin/products/delete/(:num)', [Products::class, 'delete/$1']);
-$routes->post('admin/products/toggleStatus', [Products::class, 'toggleStatus']);
-$routes->post('admin/products/updateOrder', [Products::class, 'updateOrder']);
-$routes->post('admin/products/removeImage', [Products::class, 'removeImage']);
-$routes->post('admin/products/generateSlug', [Products::class, 'generateSlug']);
+    // Partners
+    $routes->get('partners', [Partners::class, 'index']);
+    $routes->get('partners/form/(:any)', [Partners::class, 'form']);
+    $routes->get('partners/form', [Partners::class, 'form']);
+    $routes->post('partners/save', [Partners::class, 'save']);
+    $routes->get('partners/delete/(:num)', [Partners::class, 'delete']);
+    $routes->post('partners/toggleStatus', [Partners::class, 'toggleStatus']);
+    $routes->post('partners/updateOrder', [Partners::class, 'updateOrder']);
 
-// Product FAQs
-$routes->get('admin/product-faqs', [ProductFaqs::class, 'index']);
-$routes->get('admin/product-faqs/form/(:any)', [ProductFaqs::class, 'form/$1']);
-$routes->get('admin/product-faqs/form', [ProductFaqs::class, 'form']);
-$routes->post('admin/product-faqs/save', [ProductFaqs::class, 'save']);
-$routes->get('admin/product-faqs/delete/(:num)', [ProductFaqs::class, 'delete/$1']);
-$routes->post('admin/product-faqs/toggleStatus', [ProductFaqs::class, 'toggleStatus']);
-$routes->post('admin/product-faqs/updateOrder', [ProductFaqs::class, 'updateOrder']);
+    // Certificates
+    $routes->get('certificates', [Certificates::class, 'index']);
+    $routes->get('certificates/form/(:any)', [Certificates::class, 'form']);
+    $routes->get('certificates/form', [Certificates::class, 'form']);
+    $routes->post('certificates/save', [Certificates::class, 'save']);
+    $routes->get('certificates/delete/(:num)', [Certificates::class, 'delete']);
+    $routes->post('certificates/toggleStatus', [Certificates::class, 'toggleStatus']);
+    $routes->post('certificates/updateOrder', [Certificates::class, 'updateOrder']);
 
-// Testimonials
-$routes->get('admin/testimonials', [Testimonials::class, 'index']);
-$routes->get('admin/testimonials/form/(:any)', [Testimonials::class, 'form/$1']);
-$routes->get('admin/testimonials/form', [Testimonials::class, 'form']);
-$routes->post('admin/testimonials/save', [Testimonials::class, 'save']);
-$routes->get('admin/testimonials/delete/(:num)', [Testimonials::class, 'delete/$1']);
-$routes->post('admin/testimonials/toggleStatus', [Testimonials::class, 'toggleStatus']);
-$routes->post('admin/testimonials/updateOrder', [Testimonials::class, 'updateOrder']);
-$routes->post('admin/testimonials/getTestimonial', [Testimonials::class, 'getTestimonial']);
+    // Product Categories
+    $routes->get('product-categories', [ProductCategories::class, 'index']);
+    $routes->get('product-categories/form/(:any)', [ProductCategories::class, 'form']);
+    $routes->get('product-categories/form', [ProductCategories::class, 'form']);
+    $routes->post('product-categories/save', [ProductCategories::class, 'save']);
+    $routes->get('product-categories/delete/(:num)', [ProductCategories::class, 'delete']);
+    $routes->post('product-categories/toggleStatus', [ProductCategories::class, 'toggleStatus']);
+    $routes->post('product-categories/updateOrder', [ProductCategories::class, 'updateOrder']);
+    $routes->post('product-categories/checkSlug', [ProductCategories::class, 'checkSlug']);
+    $routes->post('product-categories/generateSlugAjax', [ProductCategories::class, 'generateSlugAjax']);
 
-// Blog Categories
-$routes->get('admin/blog-categories', [BlogCategories::class, 'index']);
-$routes->get('admin/blog-categories/form/(:any)', [BlogCategories::class, 'form/$1']);
-$routes->get('admin/blog-categories/form', [BlogCategories::class, 'form']);
-$routes->post('admin/blog-categories/save', [BlogCategories::class, 'save']);
-$routes->get('admin/blog-categories/delete/(:num)', [BlogCategories::class, 'delete/$1']);
-$routes->post('admin/blog-categories/toggleStatus', [BlogCategories::class, 'toggleStatus']);
-$routes->post('admin/blog-categories/updateOrder', [BlogCategories::class, 'updateOrder']);
-$routes->post('admin/blog-categories/generateSlug', [BlogCategories::class, 'generateSlug']);
+    // Products
+    $routes->get('products', [Products::class, 'index']);
+    $routes->get('products/form/(:any)', [Products::class, 'form']);
+    $routes->get('products/form', [Products::class, 'form']);
+    $routes->post('products/save', [Products::class, 'save']);
+    $routes->get('products/delete/(:num)', [Products::class, 'delete']);
+    $routes->post('products/toggleStatus', [Products::class, 'toggleStatus']);
+    $routes->post('products/updateOrder', [Products::class, 'updateOrder']);
+    $routes->post('products/removeImage', [Products::class, 'removeImage']);
+    $routes->post('products/generateSlug', [Products::class, 'generateSlug']);
 
-// Blogs
-$routes->get('admin/blogs', [Blogs::class, 'index']);
-$routes->get('admin/blogs/form/(:any)', [Blogs::class, 'form/$1']);
-$routes->get('admin/blogs/form', [Blogs::class, 'form']);
-$routes->post('admin/blogs/save', [Blogs::class, 'save']);
-$routes->get('admin/blogs/delete/(:num)', [Blogs::class, 'delete/$1']);
-$routes->post('admin/blogs/toggleStatus', [Blogs::class, 'toggleStatus']);
-$routes->post('admin/blogs/updateOrder', [Blogs::class, 'updateOrder']);
-$routes->post('admin/blogs/generateSlug', [Blogs::class, 'generateSlug']);
+    // Product FAQs
+    $routes->get('product-faqs', [ProductFaqs::class, 'index']);
+    $routes->get('product-faqs/form/(:any)', [ProductFaqs::class, 'form']);
+    $routes->get('product-faqs/form', [ProductFaqs::class, 'form']);
+    $routes->post('product-faqs/save', [ProductFaqs::class, 'save']);
+    $routes->get('product-faqs/delete/(:num)', [ProductFaqs::class, 'delete']);
+    $routes->post('product-faqs/toggleStatus', [ProductFaqs::class, 'toggleStatus']);
+    $routes->post('product-faqs/updateOrder', [ProductFaqs::class, 'updateOrder']);
 
-$routes->get('admin/settings', [Settings::class, 'index']);
-$routes->post('admin/settings/save', [Settings::class, 'save']);
-$routes->post('admin/settings/removeLogo', [Settings::class, 'removeLogo']);
+    // Testimonials
+    $routes->get('testimonials', [Testimonials::class, 'index']);
+    $routes->get('testimonials/form/(:any)', [Testimonials::class, 'form']);
+    $routes->get('testimonials/form', [Testimonials::class, 'form']);
+    $routes->post('testimonials/save', [Testimonials::class, 'save']);
+    $routes->get('testimonials/delete/(:num)', [Testimonials::class, 'delete']);
+    $routes->post('testimonials/toggleStatus', [Testimonials::class, 'toggleStatus']);
+    $routes->post('testimonials/updateOrder', [Testimonials::class, 'updateOrder']);
+    $routes->post('testimonials/getTestimonial', [Testimonials::class, 'getTestimonial']);
 
-$routes->get('admin/precision', [Precision::class, 'index']);
-$routes->post('admin/precision/update-section', [Precision::class, 'updateSection']);
+    // Blog Categories
+    $routes->get('blog-categories', [BlogCategories::class, 'index']);
+    $routes->get('blog-categories/form/(:any)', [BlogCategories::class, 'form']);
+    $routes->get('blog-categories/form', [BlogCategories::class, 'form']);
+    $routes->post('blog-categories/save', [BlogCategories::class, 'save']);
+    $routes->get('blog-categories/delete/(:num)', [BlogCategories::class, 'delete']);
+    $routes->post('blog-categories/toggleStatus', [BlogCategories::class, 'toggleStatus']);
+    $routes->post('blog-categories/updateOrder', [BlogCategories::class, 'updateOrder']);
+    $routes->post('blog-categories/generateSlug', [BlogCategories::class, 'generateSlug']);
 
-// Tab routes
-$routes->get('admin/precision/add-tab', [Precision::class, 'addTab']);
-$routes->post('admin/precision/save-tab', [Precision::class, 'saveTab']);
-$routes->get('admin/precision/edit-tab/(:num)', [Precision::class, 'editTab/$1']);
-$routes->post('admin/precision/update-tab/(:num)', [Precision::class, 'updateTab/$1']);
-$routes->get('admin/precision/delete-tab/(:num)', [Precision::class, 'deleteTab/$1']);
+    // Blogs
+    $routes->get('blogs', [Blogs::class, 'index']);
+    $routes->get('blogs/form/(:any)', [Blogs::class, 'form']);
+    $routes->get('blogs/form', [Blogs::class, 'form']);
+    $routes->post('blogs/save', [Blogs::class, 'save']);
+    $routes->get('blogs/delete/(:num)', [Blogs::class, 'delete']);
+    $routes->post('blogs/toggleStatus', [Blogs::class, 'toggleStatus']);
+    $routes->post('blogs/updateOrder', [Blogs::class, 'updateOrder']);
+    $routes->post('blogs/generateSlug', [Blogs::class, 'generateSlug']);
 
-// Point routes
-$routes->get('admin/precision/add-point/(:num)', [Precision::class, 'addPoint/$1']);
-$routes->post('admin/precision/save-point', [Precision::class, 'savePoint']);
-$routes->get('admin/precision/edit-point/(:num)', [Precision::class, 'editPoint/$1']);
-$routes->post('admin/precision/update-point/(:num)', [Precision::class, 'updatePoint/$1']);
-$routes->get('admin/precision/delete-point/(:num)', [Precision::class, 'deletePoint/$1']);
+    // Settings
+    $routes->get('settings', [Settings::class, 'index']);
+    $routes->post('settings/save', [Settings::class, 'save']);
+    $routes->post('settings/removeLogo', [Settings::class, 'removeLogo']);
 
-$routes->post('admin/precision/update-order', [Precision::class, 'updateOrder']);
+    // Precision Section
+    $routes->get('precision', [Precision::class, 'index']);
+    $routes->post('precision/update-section', [Precision::class, 'updateSection']);
+    $routes->get('precision/add-tab', [Precision::class, 'addTab']);
+    $routes->post('precision/save-tab', [Precision::class, 'saveTab']);
+    $routes->get('precision/edit-tab/(:num)', [Precision::class, 'editTab']);
+    $routes->post('precision/update-tab/(:num)', [Precision::class, 'updateTab']);
+    $routes->get('precision/delete-tab/(:num)', [Precision::class, 'deleteTab']);
+    $routes->get('precision/add-point/(:num)', [Precision::class, 'addPoint']);
+    $routes->post('precision/save-point', [Precision::class, 'savePoint']);
+    $routes->get('precision/edit-point/(:num)', [Precision::class, 'editPoint']);
+    $routes->post('precision/update-point/(:num)', [Precision::class, 'updatePoint']);
+    $routes->get('precision/delete-point/(:num)', [Precision::class, 'deletePoint']);
+    $routes->post('precision/update-order', [Precision::class, 'updateOrder']);
+});

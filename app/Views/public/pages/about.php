@@ -24,6 +24,42 @@
 
     </section>
 
+    <?php
+    $craftTitle = !empty($about['craft_title']) ? $about['craft_title'] : 'Where Superior Craftsmanship Meets Modern Living';
+    $craftDesc = !empty($about['craft_desc']) ? $about['craft_desc'] : "At Atoot Ply, craftsmanship isn't just a process. It's a standard we've held since day one. Every Ply we make is the result of careful, quality sourcing, precise manufacturing, and a genuine commitment to delivering products that don't just look good, but actually perform, across every space, every application, and every project.";
+    $craftImg = !empty($about['craft_image']) ? $about['craft_image'] : 'about.jpg';
+    $craftImgUrl = file_exists(FCPATH . 'uploads/about/' . $craftImg) 
+        ? base_url('uploads/about/' . $craftImg) 
+        : base_url('assets/front/img/pages/' . $craftImg);
+
+    $craftFeatures = !empty($about['craft_features']) ? $about['craft_features'] : [
+        [
+            'title' => 'Innovation',
+            'subtitle' => 'Perfect Designs ke saath. Precision Finish ka waada',
+            'desc' => "At Atoot Ply, innovation means building Ply that adapts to modern design needs, calibrated, smooth, and ready for whatever the project demands. We don't just make plywood, we make plywood that fits the way design works today.",
+            'icon' => 'assets/front/img/icons/about-cont1.svg'
+        ],
+        [
+            'title' => 'Sustainability',
+            'subtitle' => 'Nature ki suraksha guaranteed',
+            'desc' => "We source responsibly and run production processes that minimise environmental waste, because the forests that make our wood possible deserve to be protected. Our boards are sustainable by design, not just by claim.",
+            'icon' => 'assets/front/img/icons/about-cont2.svg'
+        ],
+        [
+            'title' => 'Community',
+            'subtitle' => 'Pakka Ply Pakka Parivar',
+            'desc' => "From the skilled craftsmen on our production floor to the 100+ dealers who carry our name across India, Atoot Ply is built on real relationships. We grow when our community grows, and that's how we intend to keep it.",
+            'icon' => 'assets/front/img/icons/about-cont3.svg'
+        ],
+        [
+            'title' => 'Certifications',
+            'subtitle' => "Jab Baat ho Plywood ki,\ntab no compromise",
+            'desc' => "ISI marked. E0 rated. Internationally compliant. Every Atoot Ply product is verified against national and international quality benchmarks before it leaves the facility. Certification isn't our marketing, it's our standard.",
+            'icon' => 'assets/front/img/icons/about-cont4.svg'
+        ]
+    ];
+    ?>
+
     <section class="crafts py-5">
         <div class="container">
             <div class="row align-items-stretch justify-content-center ">
@@ -32,16 +68,15 @@
                 <div class="col-lg-6 d-flex mb-4">
                     <div class="section-content w-100">
                         <h2 class="section-title fs-1 mb-4">
-                            Where Superior Craftsmanship Meets Modern Living
+                            <?= htmlspecialchars($craftTitle) ?>
                         </h2>
 
                         <p class="section-desc">
-                           At Atoot Ply, craftsmanship isn't just a process. It's a standard we've held since day one. Every Ply we make is the result of careful, quality sourcing, precise manufacturing, and a genuine commitment to delivering products that don't just look good, but actually perform, across every space, every application, and every project.
-
+                            <?= nl2br(htmlspecialchars($craftDesc)) ?>
                         </p>
 
                         <div class="craft-image">
-                            <img src="assets/front/img/pages/about.jpg" alt="Plywood" class="img-fluid rounded-4" />
+                            <img src="<?= $craftImgUrl ?>" alt="<?= htmlspecialchars($craftTitle) ?>" class="img-fluid rounded-4" />
                         </div>
                     </div>
                 </div>
@@ -50,66 +85,28 @@
                 <div class="col-lg-6">
                     <div class="row g-1 h-100">
 
-                        <div class="col-md-6">
-                            <div class="feature-item w-100">
-                                <div class="icon-box">
-                                    <img src="assets/front/img/icons/about-cont1.svg" alt="">
+                        <?php foreach ($craftFeatures as $cf): ?>
+                            <div class="col-md-6 mb-2">
+                                <div class="feature-item w-100 h-100">
+                                    <div class="icon-box">
+                                        <?php
+                                        $iconPath = $cf['icon'] ?? 'assets/front/img/icons/about-cont1.svg';
+                                        $iconSrc = strpos($iconPath, 'http') === 0 ? $iconPath : base_url($iconPath);
+                                        ?>
+                                        <img src="<?= $iconSrc ?>" alt="<?= htmlspecialchars($cf['title'] ?? '') ?>">
+                                    </div>
+
+                                    <h4><?= htmlspecialchars($cf['title'] ?? '') ?></h4>
+                                    <?php if (!empty($cf['subtitle'])): ?>
+                                        <h5><?= nl2br(htmlspecialchars($cf['subtitle'])) ?></h5>
+                                    <?php endif; ?>
+
+                                    <?php if (!empty($cf['desc'])): ?>
+                                        <p><?= nl2br(htmlspecialchars($cf['desc'])) ?></p>
+                                    <?php endif; ?>
                                 </div>
-
-                                <h4>Innovation</h4>
-                                <h5>Perfect Designs ke saath. Precision Finish ka waada</h5>
-
-                                <p>
-                                    At Atoot Ply, innovation means building Ply that adapts to modern design needs, calibrated, smooth, and ready for whatever the project demands. We don't just make plywood, we make plywood that fits the way design works today.
-                                </p>
                             </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="feature-item w-100">
-                                <div class="icon-box">
-                                    <img src="assets/front/img/icons/about-cont2.svg" alt="">
-                                </div>
-
-                                <h4>Sustainability</h4>
-                                <h5>Nature ki suraksha guaranteed</h5>
-
-                                <p>
-                                    We source responsibly and run production processes that minimise environmental waste, because the forests that make our wood possible deserve to be protected. Our boards are sustainable by design, not just by claim.
-
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="feature-item w-100">
-                                <div class="icon-box">
-                                    <img src="assets/front/img/icons/about-cont3.svg" alt="">
-                                </div>
-
-                                <h4>Community</h4>
-                                <h5>Pakka Ply Pakka Parivar</h5>
-
-                                <p>
-                                 From the skilled craftsmen on our production floor to the 100+ dealers who carry our name across India, Atoot Ply is built on real relationships. We grow when our community grows, and that's how we intend to keep it.                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="feature-item w-100">
-                                <div class="icon-box">
-                                    <img src="assets/front/img/icons/about-cont4.svg" alt="">
-                                </div>
-
-                                <h4>Certifications</h4>
-                                <h5>Jab Baat ho Plywood ki, tab no compromise</h5>
-
-                                <p>
-                                    ISI marked. E0 rated. Internationally compliant. Every Atoot Ply product is verified against national and international quality benchmarks before it leaves the facility. Certification isn't our marketing, it's our standard.
-
-                                </p>
-                            </div>
-                        </div>
+                        <?php endforeach; ?>
 
                     </div>
                 </div>

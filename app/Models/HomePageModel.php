@@ -21,6 +21,7 @@ class HomePageModel extends Model
         'dealer_number',
         'quality_title',
         'quality_brief',
+        'quality_cards',
         'cards_title_1',
         'cards_brief_1',
         'cards_title_2',

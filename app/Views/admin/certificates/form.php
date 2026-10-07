@@ -26,8 +26,8 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label>Certificate Image</label>
-                <input type="file" class="form-control" name="image" accept="image/*" <?= isset($row) ? '' : 'required' ?>>
-                <small class="text-muted">Allowed: JPG, PNG, GIF (Max: 2MB)</small>
+                <input type="file" class="form-control" name="image" accept="image/jpeg,image/png,image/webp" <?= isset($row) ? '' : 'required' ?>>
+                <small class="text-muted">Allowed: JPG, JPEG, PNG, WEBP only</small>
 
                 <?php if (!empty($row['image'])): ?>
                     <div class="mt-2">

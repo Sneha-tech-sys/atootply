@@ -4,9 +4,9 @@ use App\Models\ContactEnqModel;
 use App\Models\EmailModel;
 use App\Models\RatingModel;
 use App\Models\CareerApplicationModel;
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 
-class Dashboard extends BaseController
+class Dashboard extends AdminBaseController
 {
     public function index()
     {

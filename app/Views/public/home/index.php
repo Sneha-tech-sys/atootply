@@ -164,198 +164,152 @@
             </div>
         </div>
     </section>
-
     <section class="luxury-icon">
-        <div class="swiper imglogoSwiper  py-1">
+        <div class="swiper imglogoSwiper py-1">
             <div class="swiper-wrapper">
-
-                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
-                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
-                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
-                <div class="swiper-slide"><img src="assets/front/img/pages/Wigwam-Logos-Slider.webp" /></div>
-
-                <!-- duplicate -->
-                <!-- <div class="swiper-slide"><span class="dot">•</span> PREMIUM PLYWOOD</div>
-          <div class="swiper-slide"><span class="dot">•</span> LUXURY INTERIORS</div>
-          <div class="swiper-slide"><span class="dot">•</span> MODULAR FURNITURE</div>
-          <div class="swiper-slide"><span class="dot">•</span> DESIGN EXCELLENCE</div> -->
-
+                <?php if (!empty($partners)): ?>
+                    <?php 
+                    $displayPartners = $partners;
+                    if (count($displayPartners) < 6) {
+                        $displayPartners = array_merge($displayPartners, $displayPartners, $displayPartners);
+                    }
+                    foreach ($displayPartners as $partner): ?>
+                        <div class="swiper-slide">
+                            <?php 
+                            $pImg = $partner['image'];
+                            $pSrc = file_exists(FCPATH . 'uploads/partners/' . $pImg) 
+                                ? base_url('uploads/partners/' . $pImg) 
+                                : base_url('assets/front/img/pages/' . $pImg);
+                            if (!empty($partner['link'])): ?>
+                                <a href="<?= htmlspecialchars($partner['link']) ?>" target="_blank" rel="noopener">
+                                    <img src="<?= $pSrc ?>" alt="<?= htmlspecialchars($partner['name'] ?? 'Partner') ?>" />
+                                </a>
+                            <?php else: ?>
+                                <img src="<?= $pSrc ?>" alt="<?= htmlspecialchars($partner['name'] ?? 'Partner') ?>" />
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="swiper-slide"><img src="<?= base_url('assets/front/img/pages/Wigwam-Logos-Slider.webp') ?>" alt="Partner" /></div>
+                    <div class="swiper-slide"><img src="<?= base_url('assets/front/img/pages/Wigwam-Logos-Slider.webp') ?>" alt="Partner" /></div>
+                    <div class="swiper-slide"><img src="<?= base_url('assets/front/img/pages/Wigwam-Logos-Slider.webp') ?>" alt="Partner" /></div>
+                    <div class="swiper-slide"><img src="<?= base_url('assets/front/img/pages/Wigwam-Logos-Slider.webp') ?>" alt="Partner" /></div>
+                <?php endif; ?>
             </div>
         </div>
     </section>
 
+    <?php
+    $quality_cards = !empty($home['quality_cards']) ? json_decode($home['quality_cards'], true) : [];
+    if (empty($quality_cards)) {
+        $quality_cards = [
+            [
+                'title' => 'End-to-End Solutions',
+                'subtitle' => 'One brand, full range, from panels to doors, all under the same quality standard',
+                'description' => 'We cover everything your interior project needs from a wood product standpoint. Plywood, block boards, flush doors, shuttering Ply all from one source, all manufactured to the same standard, every time.',
+                'points' => "Single source for all structural wood products in your project\nConsistent quality across every panel, board, and door\nCovers residential, commercial, and industrial applications\nReduces vendor coordination and mid project friction",
+                'image' => 'Banner.jpg'
+            ],
+            [
+                'title' => 'Certified on Every Front',
+                'subtitle' => 'ISI marked. Internationally compliant. What you install is verified, not just claimed.',
+                'description' => "Our products don't need you to take our word for it. Every product carries independent certification from India's BIS standards and international bodies, giving contractors, designers, and homeowners real confidence before installation.",
+                'points' => "ISI certified across multiple product categories (IS 303, 710, 1328, 1659, 2202)\nE0 emission grade for cleaner, healthier indoor air quality\nOHSAS 18001 compliant manufacturing facility\nCalifornia Air Resources Board compliant, internationally verified",
+                'image' => 'Banner.jpg'
+            ],
+            [
+                'title' => 'Built for Real Conditions',
+                'subtitle' => 'Kitchens, Bathrooms, Outdoors, and High traffic rooms. Our Plywood handles the places where interiors actually get tested.',
+                'description' => 'Good looking interiors need to survive real life, humidity, pests, heat, fire, termites, and daily load. Atoot Ply is treated and tested to hold up in the conditions that matter most, long after installation.',
+                'points' => "Termite and borer resistant, chemically treated across every sheet.\nWaterproof grades available for moist areas/humid environments.\n144 hours boiling water proof\nFire retardant grades available for inflammable areas.\nHigh load bearing capacity and optimal nail/screw holding strength.",
+                'image' => 'Banner.jpg'
+            ],
+            [
+                'title' => 'Precision in Every Panel',
+                'subtitle' => 'Calibrated, consistent, and smooth, because the quality of the install depends on the quality of the board.',
+                'description' => 'Interior finishes are only as clean as the panels underneath them. Both side calibrated Ply with four times pressed technology, uniform bonding, and consistent batch quality make installation cleaner, faster, and easier for every carpenter or contractor on site.',
+                'points' => "Both side calibrated panels for smooth, accurate fitting\nUniform bonding strength across every sheet in every batch\nFour times pressed technology.\nSmooth surface finish ready for laminate, veneer, or paint\nHigh tolerance manufacturing, no surprises mid project",
+                'image' => 'Banner.jpg'
+            ],
+            [
+                'title' => 'Reliable Supply, Every Time',
+                'subtitle' => "100+ dealers across India. Honest stock. Real delivery timelines. Because the best Plywood fails a project if it doesn't arrive when it should.",
+                'description' => "Material supply isn't a footnote, it's a project dependency. With a pan India dealer network, consistent availability, and delivery timelines that actually hold, we make sure that's one less thing to worry about.",
+                'points' => "100+ dealer partners covering states across India\nReliable stock availability, no false promises\nDelivery timelines that match your project schedule\nDedicated support for dealers and contractors, with direct contact whenever you need it",
+                'image' => 'Banner.jpg'
+            ]
+        ];
+    }
+    ?>
+
     <section class="choice-slider pt-md-5 py-3">
         <div class="container">
-
             <div class="row align-items-center mb-5">
                 <div class="col-lg-5">
                     <h2 class="section-title fw-light">
-                        <?= ($home['quality_title']) ?>
+                        <?= htmlspecialchars($home['quality_title'] ?? 'Your Smart Choice for Quality Interiors') ?>
                     </h2>
-
                     <p class="fw-light">
-                        <?= ($home['quality_brief']) ?>
+                        <?= htmlspecialchars($home['quality_brief'] ?? '') ?>
                     </p>
                 </div>
             </div>
 
             <div class="row" id="scrollmain">
-
                 <!-- Left Timeline -->
                 <div class="col-lg-2">
                     <div class="timeline">
-                        <div class="timeline-item active">01</div>
-                        <div class="timeline-item">02</div>
-                        <div class="timeline-item">03</div>
-                        <div class="timeline-item">04</div>
-                        <div class="timeline-item">05</div>
+                        <?php foreach ($quality_cards as $idx => $card): ?>
+                            <div class="timeline-item <?= $idx === 0 ? 'active' : '' ?>">
+                                <?= sprintf('%02d', $idx + 1) ?>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
 
                 <!-- Right Cards -->
                 <div class="col-lg-10">
                     <div class="cards-wrapper">
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">End-to-End Solutions</h2>
-                                    <h6 class="mb-3"> One brand, full range, from panels to doors, all under the same
-                                        quality standard</h6>
-                                    <p> We cover everything your interior project needs from a wood product standpoint.
-                                        Plywood, block boards, flush doors, shuttering Ply all from one source, all
-                                        manufactured to the same standard, every time.
-                                    </p>
-                                    <ul>
-                                        <li>Single source for all structural wood products in your project</li>
-                                        <li>Consistent quality across every panel, board, and door</li>
-                                        <li>Covers residential, commercial, and industrial applications</li>
-                                        <li>Reduces vendor coordination and mid project friction</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
+                        <?php foreach ($quality_cards as $idx => $card): ?>
+                            <div class="solution-card">
+                                <div class="row justify-content-between card-content">
+                                    <div class="col-lg-6 mb-4">
+                                        <h2 class="section-title fw-light"><?= htmlspecialchars($card['title'] ?? '') ?></h2>
+                                        <?php if (!empty($card['subtitle'])): ?>
+                                            <h6 class="mb-3"><?= htmlspecialchars($card['subtitle']) ?></h6>
+                                        <?php endif; ?>
+                                        <?php if (!empty($card['description'])): ?>
+                                            <p><?= nl2br(htmlspecialchars($card['description'])) ?></p>
+                                        <?php endif; ?>
+                                        <?php 
+                                        $points = $card['points'] ?? '';
+                                        $pointsList = is_array($points) ? $points : array_filter(array_map('trim', explode("\n", (string)$points)));
+                                        if (!empty($pointsList)): ?>
+                                            <ul>
+                                                <?php foreach ($pointsList as $pt): ?>
+                                                    <li><?= htmlspecialchars($pt) ?></li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="card-img h-100">
+                                            <?php
+                                            $cardImg = !empty($card['image']) ? $card['image'] : 'Banner.jpg';
+                                            $imgUrl = file_exists(FCPATH . 'uploads/home/' . $cardImg) 
+                                                ? base_url('uploads/home/' . $cardImg) 
+                                                : base_url('assets/front/img/pages/' . $cardImg);
+                                            ?>
+                                            <img src="<?= $imgUrl ?>" alt="<?= htmlspecialchars($card['title'] ?? 'Quality Banner') ?>" class="img-fluid">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">Certified on Every Front</h2>
-                                    <h6 class="mb-3"> ISI marked. Internationally compliant. What you install is
-                                        verified, not just claimed.</h6>
-                                    <p> Our products don't need you to take our word for it. Every product carries
-                                        independent certification from India's BIS standards and international bodies,
-                                        giving contractors, designers, and homeowners real confidence before
-                                        installation.
-                                    </p>
-                                    <ul>
-                                        <li>ISI certified across multiple product categories (IS 303, 710, 1328, 1659,
-                                            2202)</li>
-                                        <li>E0 emission grade for cleaner, healthier indoor air quality</li>
-                                        <li>OHSAS 18001 compliant manufacturing facility</li>
-                                        <li>California Air Resources Board compliant, internationally verified</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">Built for Real Conditions</h2>
-                                    <h6 class="mb-3">Kitchens, Bathrooms, Outdoors, and High traffic rooms. Our Plywood
-                                        handles the places where interiors actually get tested.</h6>
-                                    <p>Good looking interiors need to survive real life, humidity, pests, heat, fire,
-                                        termites, and daily load. Atoot Ply is treated and tested to hold up in the
-                                        conditions that matter most, long after installation.
-                                    </p>
-                                    <ul>
-                                        <li>Termite and borer resistant, chemically treated across every sheet.</li>
-                                        <li>Waterproof grades available for moist areas/humid environments.</li>
-                                        <li>144 hours boiling water proof</li>
-                                        <li>Fire retardant grades available for inflammable areas.</li>
-                                        <li>High load bearing capacity and optimal nail/screw holding strength.</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">Precision in Every Panel</h2>
-                                    <h6 class="mb-3">  Calibrated, consistent, and smooth, because the quality of the install depends on the quality of the board.
-</h6>
-                                    <p> Interior finishes are only as clean as the panels underneath them. Both side calibrated Ply with four times pressed technology, uniform bonding, and consistent batch quality make installation cleaner, faster, and easier for every carpenter or contractor on site.
-
-                                    </p>
-                                    <ul>
-                                        <li>Both side calibrated panels for smooth, accurate fitting</li>
-                                        <li>Uniform bonding strength across every sheet in every batch</li>
-                                        <li>Four times pressed technology.</li>
-                                        <li>Smooth surface finish ready for laminate, veneer, or paint</li>
-                                        <li>High tolerance manufacturing, no surprises mid project</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="solution-card">
-                            <div class="row justify-content-between card-content">
-                                <div class="col-lg-6 mb-4">
-                                    <h2 class="section-title fw-light ">Reliable Supply, Every Time</h2>
-                                    <h6 class="mb-3">100+ dealers across India. Honest stock. Real delivery timelines. Because the best Plywood fails a project if it doesn't arrive when it should.</h6>
-                                    <p>Material supply isn't a footnote, it's a project dependency. With a pan India dealer network, consistent availability, and delivery timelines that actually hold, we make sure that's one less thing to worry about.
-                                    </p>
-                                    <ul>
-                                        <li>100+ dealer partners covering states across India</li>
-                                        <li>Reliable stock availability, no false promises
-                                        </li>
-                                        <li>Delivery timelines that match your project schedule</li>
-                                        <li>Dedicated support for dealers and contractors, with direct contact whenever you need it</li>
-                                    </ul>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card-img h-100">
-                                        <img src="<?php echo base_url(); ?>assets/front/img/pages/Banner.jpg"
-                                            alt="Quality Banner" class=" img-fluid ">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-
+                        <?php endforeach; ?>
                     </div>
                 </div>
-
             </div>
         </div>
-
-
     </section>
 
     <section class="collections-section">

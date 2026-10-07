@@ -1,13 +1,13 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 use App\Models\BlogModel;
 use App\Models\BlogCategoryModel;
+use App\Libraries\FileUploadSecurity;
 
-class Blogs extends BaseController
+class Blogs extends AdminBaseController
 {
-
     public function index()
     {
         $model = new BlogModel();
@@ -57,35 +57,28 @@ class Blogs extends BaseController
             'order' => $this->request->getPost('order')
         ];
 
-        // Handle Image Upload
+        // Handle Image Upload with FileUploadSecurity
         $image = $this->request->getFile('image');
-        if ($image && $image->isValid() && !$image->hasMoved()) {
-            // Validate image
-            if ($image->getSize() > 5120000) { // 5MB limit for blog images
-                return redirect()->back()->withInput()->with('error', 'Image size must be less than 5MB');
+        if ($image && $image->isValid()) {
+            $uploadResult = FileUploadSecurity::uploadImage($image, 'uploads/blogs/');
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['message']);
             }
 
-            $allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp', 'image/gif'];
-            if (!in_array($image->getMimeType(), $allowedTypes)) {
-                return redirect()->back()->withInput()->with('error', 'Only JPG, PNG, WEBP, GIF images are allowed');
-            }
-
-            $newName = 'blog_' . time() . '_' . $image->getRandomName();
-            $image->move('uploads/blogs/', $newName);
-            $data['image'] = $newName;
+            $data['image'] = $uploadResult['filename'];
 
             // Delete old image if exists
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/blogs/' . $oldImage)) {
-                unlink('uploads/blogs/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/blogs/' . $oldImage);
             }
         }
 
         // Handle remove image checkbox
         if ($this->request->getPost('remove_image') == '1') {
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/blogs/' . $oldImage)) {
-                unlink('uploads/blogs/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/blogs/' . $oldImage);
             }
             $data['image'] = null;
             $data['alt'] = null;
@@ -107,9 +100,9 @@ class Blogs extends BaseController
         $model = new BlogModel();
         $blog = $model->find($id);
 
-        // Delete image file
-        if ($blog && $blog['image'] && file_exists('uploads/blogs/' . $blog['image'])) {
-            unlink('uploads/blogs/' . $blog['image']);
+        // Delete image file safely
+        if ($blog && $blog['image']) {
+            FileUploadSecurity::safeDelete('uploads/blogs/' . $blog['image']);
         }
 
         $model->delete($id);
@@ -122,8 +115,8 @@ class Blogs extends BaseController
         $image = $this->request->getPost('image');
         $blogId = $this->request->getPost('blog_id');
 
-        if ($image && file_exists('uploads/blogs/' . $image)) {
-            unlink('uploads/blogs/' . $image);
+        if ($image) {
+            FileUploadSecurity::safeDelete('uploads/blogs/' . $image);
         }
 
         // Update blog to remove image reference

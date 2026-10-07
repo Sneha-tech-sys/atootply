@@ -10,6 +10,7 @@ use App\Models\CertificateModel;
 use App\Models\TestimonialModel;
 use App\Models\PrecisionSectionModel;
 use App\Models\PrecisionTabModel;
+use App\Models\PartnerModel;
 
 class Home extends BaseController
 {
@@ -60,6 +61,9 @@ class Home extends BaseController
 
             // Certificates
             'certificates' => model(CertificateModel::class)->where('status', 1)->orderBy('order', 'ASC')->findAll(),
+
+            // Partners
+            'partners' => model(PartnerModel::class)->where('status', 1)->orderBy('order', 'ASC')->findAll(),
 
             // Home Page Content
             'home' => model(HomePageModel::class)->first(),

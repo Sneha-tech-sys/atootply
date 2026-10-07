@@ -1,12 +1,12 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Controllers\BaseController;
+use App\Controllers\Admin\AdminBaseController;
 use App\Models\CertificateModel;
+use App\Libraries\FileUploadSecurity;
 
-class Certificates extends BaseController
+class Certificates extends AdminBaseController
 {
-
     public function index()
     {
         $model = new CertificateModel();
@@ -34,17 +34,20 @@ class Certificates extends BaseController
             'order' => $this->request->getPost('order')
         ];
 
-        // Handle Image Upload
+        // Handle Image Upload using FileUploadSecurity
         $image = $this->request->getFile('image');
-        if ($image && $image->isValid() && !$image->hasMoved()) {
-            $newName = 'cert_' . time() . '_' . $image->getRandomName();
-            $image->move('uploads/certificates/', $newName);
-            $data['image'] = $newName;
+        if ($image && $image->isValid()) {
+            $uploadResult = FileUploadSecurity::uploadImage($image, 'uploads/certificates/');
+            if (!$uploadResult['success']) {
+                return redirect()->back()->withInput()->with('error', $uploadResult['message']);
+            }
+
+            $data['image'] = $uploadResult['filename'];
 
             // Delete old image if exists
             $oldImage = $this->request->getPost('old_image');
-            if ($oldImage && file_exists('uploads/certificates/' . $oldImage)) {
-                unlink('uploads/certificates/' . $oldImage);
+            if ($oldImage) {
+                FileUploadSecurity::safeDelete('uploads/certificates/' . $oldImage);
             }
         }
 
@@ -62,9 +65,9 @@ class Certificates extends BaseController
         $model = new CertificateModel();
         $certificate = $model->find($id);
 
-        // Delete image file
-        if ($certificate && $certificate['image'] && file_exists('uploads/certificates/' . $certificate['image'])) {
-            unlink('uploads/certificates/' . $certificate['image']);
+        // Delete image file safely
+        if ($certificate && $certificate['image']) {
+            FileUploadSecurity::safeDelete('uploads/certificates/' . $certificate['image']);
         }
 
         $model->delete($id);
